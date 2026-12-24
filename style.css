@@ -53,6 +53,28 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 .kicker { font-family: "JetBrains Mono", monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 1rem; }
 .sub { color: var(--muted); margin-bottom: 1.6rem; max-width: 40em; }
 
+/* Contact strip */
+.contact-strip { background: var(--ink); color: var(--bg); font-family: "JetBrains Mono", monospace; font-size: .78rem; }
+.strip { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .2rem 1.6rem; padding-top: .45rem; padding-bottom: .45rem; }
+.strip a { color: var(--bg); text-decoration: none; }
+.strip a:hover { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
+[data-theme="dark"] .strip a:hover { color: var(--accent); }
+@media (max-width: 640px) { .strip { justify-content: flex-start; gap: .15rem 1rem; } }
+
+/* Open to relocate badge */
+.relocate {
+  display: inline-flex; align-items: center; gap: .5rem;
+  margin: -.3rem 0 1.2rem; padding: .3rem .9rem;
+  background: var(--yellow); color: #1c1a16;
+  border: 2px solid var(--ink); border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 600; font-size: .9rem;
+  transform: rotate(-1.5deg);
+}
+[data-theme="dark"] .relocate { color: var(--ink); }
+.pulse { width: 9px; height: 9px; border-radius: 50%; background: #1f7a3a; border: 1.5px solid #1c1a16; animation: beat 1.6s ease-in-out infinite; }
+@keyframes beat { 50% { transform: scale(1.35); } }
+
 /* Header */
 .top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 2px solid var(--ink); }
 .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: .8rem; padding-bottom: .8rem; }
