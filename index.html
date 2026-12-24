@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body>
 
@@ -28,6 +28,7 @@
         <a href="#results">Results</a>
         <a href="#work">Work Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#proof">Proof of work</a>
         <a href="#rollback">Rollback demo</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
@@ -95,53 +96,151 @@
     <!-- WORK -->
     <section id="work" class="wrap block">
       <h2>Work Experience</h2>
-      <div class="split">
-        <div class="meta">
+      <div class="exp">
+        <aside class="exp-card">
+          <p class="exp-label">Work experience</p>
           <h3>Ryval-x</h3>
-          <p>DevOps &amp; DevSecOps Engineer</p>
-          <p class="when">Dec 2025 to present<br />Bengaluru, India</p>
-          <p class="tag">Project: Pickwinners</p>
+          <p class="exp-role">DevOps &amp; DevSecOps Engineer</p>
+          <dl class="exp-facts">
+            <dt>Period</dt><dd>Dec 2025 to present</dd>
+            <dt>Location</dt><dd>Bengaluru, India</dd>
+            <dt>Project</dt><dd>Pickwinners</dd>
+            <dt>Experience</dt><dd>1+ year in production</dd>
+          </dl>
+        </aside>
+
+        <div class="exp-body">
+          <div class="keypoints">
+            <p class="kp-title">Key highlights</p>
+            <ul>
+              <li><mark>Automatic rollback</mark> to the last stable version when a release fails</li>
+              <li><mark>3x faster</mark> pod scheduling and <mark>30% lower</mark> idle compute cost with Karpenter</li>
+              <li><mark>50+ microservices</mark> on one shared CI/CD template, onboarding in <mark>1 hour</mark></li>
+              <li><mark>60% faster</mark> troubleshooting with ClickHouse and Grafana</li>
+            </ul>
+          </div>
+
+          <ul class="list">
+            <li>Moved managed node groups to <b>Karpenter</b>, so pods schedule <mark>3x faster</mark> and idle compute costs <mark>30% less</mark>.</li>
+            <li>Built one <b>GitHub Actions</b> workflow for dev and UAT. If a release isn't stable, it <mark>rolls back</mark> to the previous stable version on its own.</li>
+            <li>Replaced per-service pipeline configs with a common CI/CD template used by <mark>50+ microservices</mark>.</li>
+            <li>Scripted <b>Kafka</b> deployment on Kubernetes with StatefulSets, persistent volumes and headless services, cutting setup from 2 hours to <mark>30 minutes</mark>.</li>
+            <li>Set up <b>ClickHouse and Grafana</b> dashboards for pod and server CPU and memory, pods per node, and dedicated versus shared nodes. A separate alert channel reports deployment errors.</li>
+            <li>Wrote scripts that find and delete orphaned cloud resources, saving <mark>$60 per month</mark>.</li>
+            <li>Wrote modular <b>Terraform</b> for IAM, VPC, EKS and S3 with least-privilege policies. Rolled out <b>AWS IAM Identity Center SSO</b> so nobody shares credentials.</li>
+            <li>Tuned Puma worker and thread settings in the Dockerfile (up to 8 workers), improving application efficiency by <mark>50%</mark>.</li>
+          </ul>
         </div>
-        <ul class="list">
-          <li>Moved managed node groups to <b>Karpenter</b>, so pods schedule 3x faster and idle compute costs 30% less.</li>
-          <li>Built one <b>GitHub Actions</b> workflow for dev and UAT. If a release isn't stable, it rolls back to the previous stable version on its own.</li>
-          <li>Replaced per-service pipeline configs with a common CI/CD template used by <b>50+ microservices</b>.</li>
-          <li>Scripted <b>Kafka</b> deployment on Kubernetes with StatefulSets, persistent volumes and headless services.</li>
-          <li>Set up <b>ClickHouse and Grafana</b> dashboards for pod and server CPU and memory, pods per node, and dedicated versus shared nodes. A separate alert channel reports deployment errors.</li>
-          <li>Wrote scripts that find and delete orphaned cloud resources.</li>
-          <li>Wrote modular <b>Terraform</b> for IAM, VPC, EKS and S3 with least-privilege policies. Rolled out <b>AWS IAM Identity Center SSO</b> so nobody shares credentials.</li>
-          <li>Tuned Puma worker and thread settings in the Dockerfile (up to 8 workers) so requests run in parallel.</li>
-        </ul>
       </div>
     </section>
 
     <!-- PROJECTS -->
     <section id="projects" class="wrap block">
       <h2>Projects</h2>
-      <div class="projects">
-        <article class="project p1">
-          <header>
-            <span class="label">Client project · Dec 2025 to present</span>
-            <h3>Azure to AWS data platform migration (Capsa)</h3>
-            <p class="stack">AWS Glue · S3 · CloudWatch · medallion architecture</p>
-          </header>
+
+      <div class="exp">
+        <aside class="exp-card blue">
+          <p class="exp-label">Client project</p>
+          <h3>Capsa</h3>
+          <p class="exp-role">Azure to AWS data platform migration</p>
+          <dl class="exp-facts">
+            <dt>Period</dt><dd>Dec 2025 to present</dd>
+            <dt>Stack</dt><dd>AWS Glue, S3, CloudWatch</dd>
+            <dt>Pattern</dt><dd>Medallion lakehouse</dd>
+            <dt>Scale</dt><dd>50 AWS accounts</dd>
+          </dl>
+        </aside>
+
+        <div class="exp-body">
+          <div class="keypoints">
+            <p class="kp-title">Key highlights</p>
+            <ul>
+              <li>Migrated data workloads from <mark>Azure to AWS</mark></li>
+              <li>Built a <mark>bronze / silver / gold</mark> lakehouse on S3 with AWS Glue ETL</li>
+              <li>Automated <mark>50 AWS accounts</mark> from one central account</li>
+              <li>Pipelines <mark>stable before cutover</mark> in UAT and production</li>
+            </ul>
+          </div>
           <ul class="list">
-            <li>Moved data workloads from Azure to AWS and built a bronze/silver/gold lakehouse on S3 with AWS Glue ETL jobs.</li>
-            <li>Traced Glue job failures in UAT and production through CloudWatch Logs and fixed them before cutover.</li>
-            <li>Automated <b>50 AWS accounts</b> from one central account with cross-account roles and custom policies. A cron job applies common tags, and a cleanup script keeps only the last 3 days of execution summaries.</li>
+            <li>Moved data workloads from Azure to AWS and built a <mark>medallion (bronze/silver/gold) lakehouse</mark> on S3 with AWS Glue ETL jobs.</li>
+            <li>Traced Glue job failures in UAT and production through <b>CloudWatch Logs</b> and fixed them before cutover.</li>
+            <li>Automated <mark>50 AWS accounts</mark> from one central account with cross-account roles and custom policies.</li>
+            <li>A scheduled <b>cron job</b> applies common tags, and a cleanup script keeps only the <mark>last 3 days</mark> of execution summaries, lowering resource usage.</li>
           </ul>
+        </div>
+      </div>
+
+      <div class="exp">
+        <aside class="exp-card peach">
+          <p class="exp-label">Project</p>
+          <h3>Scoutflix</h3>
+          <p class="exp-role">Cricket scouting platform infrastructure</p>
+          <dl class="exp-facts">
+            <dt>Period</dt><dd>Feb 2026 to present</dd>
+            <dt>IaC</dt><dd>Terraform</dd>
+            <dt>Runtime</dt><dd>ECS Fargate</dd>
+            <dt>CI/CD</dt><dd>GitHub Actions</dd>
+          </dl>
+        </aside>
+
+        <div class="exp-body">
+          <div class="keypoints">
+            <p class="kp-title">Key highlights</p>
+            <ul>
+              <li>Infrastructure fully in <mark>Terraform</mark>: VPC, IAM and ECS</li>
+              <li><mark>Serverless containers</mark> on ECS Fargate, no servers to manage</li>
+              <li><mark>2 services</mark> deployed automatically to UAT and production</li>
+            </ul>
+          </div>
+          <ul class="list">
+            <li>Provisioned the <b>VPC</b>, <b>IAM permissions</b> and an <mark>ECS Fargate cluster</mark> with Terraform.</li>
+            <li>Set up <b>GitHub Actions</b> workflows that deploy <mark>2 services</mark> to UAT and production.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF OF WORK -->
+    <section id="proof" class="wrap block">
+      <h2>Proof of work</h2>
+      <p class="sub">Screenshots and samples from real work. Sensitive names, IDs and account numbers are hidden.</p>
+
+      <div class="proof-grid">
+        <!-- Copy one <article> per example. Put images in the "proof" folder. -->
+        <article class="proof featured">
+          <a class="shot-link" href="proof/grafana-cluster-overview.png" target="_blank" rel="noopener" title="Open full size">
+            <img class="shot" src="proof/grafana-cluster-overview.png" alt="Grafana cluster overview dashboard showing node count, tainted and dedicated nodes, running pods, pods with problems, and a node table with pod slots, CPU and memory usage." loading="lazy" />
+          </a>
+          <div class="proof-body">
+            <span class="label">Observability · EKS</span>
+            <h3>Kubernetes cluster dashboard: ClickHouse + Grafana</h3>
+            <p class="flow"><span>EKS cluster</span> → <span>ClickHouse</span> <em>data source</em> → <span>Grafana</span> <em>dashboard</em></p>
+            <p>A dashboard I built to see the whole cluster on one screen: how many nodes and pods are running, which ones have problems, and how full every node is.</p>
+            <ul class="proof-points">
+              <li><mark>Pods per node</mark>: shows how many pods are scheduled on each node against its max pods, with a pod-slot fill bar.</li>
+              <li><mark>Fast queries on long log history</mark>: ClickHouse returns results quickly even over months of logs. That matters when data must be kept and searched, for example in hospital systems.</li>
+              <li><mark>Dedicated or shared</mark>: every node is labelled as dedicated or shared, with its taints (such as <code>NoSchedule</code>) shown next to it.</li>
+              <li><mark>Node type and pod troubleshooting</mark>: node type, status, CPU and memory use per node, plus counters for pods with problems and degraded deployments, so issues stand out at a glance.</li>
+            </ul>
+          </div>
         </article>
 
-        <article class="project p2">
-          <header>
-            <span class="label">Feb 2026 to present</span>
-            <h3>Scoutflix</h3>
-            <p class="stack">Terraform · ECS Fargate · GitHub Actions</p>
-          </header>
-          <ul class="list">
-            <li>Provisioned the VPC, IAM permissions and an ECS Fargate cluster with Terraform.</li>
-            <li>Set up GitHub Actions workflows that deploy 2 services to UAT and production.</li>
-          </ul>
+        <article class="proof">
+          <div class="shot placeholder">Screenshot coming soon</div>
+          <div class="proof-body">
+            <span class="label">Example 2</span>
+            <h3>Title of the work</h3>
+            <p>One or two sentences on what this shows and why it matters.</p>
+          </div>
+        </article>
+
+        <article class="proof">
+          <div class="shot placeholder">Screenshot coming soon</div>
+          <div class="proof-body">
+            <span class="label">Example 3</span>
+            <h3>Title of the work</h3>
+            <p>One or two sentences on what this shows and why it matters.</p>
+          </div>
         </article>
       </div>
     </section>
@@ -211,6 +310,7 @@
         <p class="kicker">Contact</p>
         <h2>Hiring, or want to talk about a project?</h2>
         <a class="mail" href="mailto:chaithanyagopineedi@gmail.com">chaithanyagopineedi@gmail.com</a>
+        <a class="mail phone" href="tel:+918688238211">+91 86882 38211</a>
         <p class="social">
           <a href="https://www.linkedin.com/in/chaithanya-gopineedi" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/chaithanya33" target="_blank" rel="noopener">GitHub</a>
@@ -220,6 +320,6 @@
   </main>
 
   <footer class="wrap">© <span id="year"></span> Gopineedi Chaithanya</footer>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
