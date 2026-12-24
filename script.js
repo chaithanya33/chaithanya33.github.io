@@ -17,51 +17,99 @@ themeBtn.addEventListener("click", () => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* Rollback demo */
+/* Rollback demo with a timeout on every stage */
+const TIMEOUT = 5; // seconds allowed per stage
+const NEW_VERSION = "v1.4.2";
+const OLD_VERSION = "v1.4.1";
+
 const stages = [...document.querySelectorAll("#pipe li")];
 const logEl = document.getElementById("pipeLog");
 const btnGood = document.getElementById("runGood");
 const btnBad = document.getElementById("runBad");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// How long each stage takes in seconds (always under the timeout for a good release)
+const duration = [1, 2, 2, 1, 2, 2];
 const done = [
-  "Commit pushed to main (v1.4.2)",
+  `Commit pushed to main (${NEW_VERSION})`,
   "Build and unit tests passed",
   "SonarQube quality gate passed",
   "Image pushed to the registry",
   "Deployed to EKS (dev, UAT)",
-  "Health check passed",
+  "Health check passed. All pods are ready",
 ];
+
+// Add a timer badge under every stage
+const timers = stages.map((li) => {
+  const t = document.createElement("small");
+  t.className = "timer";
+  t.textContent = `timeout ${TIMEOUT}s`;
+  li.appendChild(t);
+  return t;
+});
+
 let running = false;
 
+function stamp() {
+  return new Date().toLocaleTimeString([], { hour12: false });
+}
 function log(text) {
-  logEl.textContent += "\n" + text;
+  logEl.textContent += `\n[${stamp()}] ${text}`;
   logEl.scrollTop = logEl.scrollHeight;
+}
+function reset() {
+  stages.forEach((s, i) => {
+    s.className = "";
+    timers[i].textContent = `timeout ${TIMEOUT}s`;
+  });
+}
+
+// Runs one stage. Returns true if it finished before the timeout.
+async function runStage(i, seconds, waitingMsg) {
+  stages[i].className = "run";
+  for (let s = 1; s <= TIMEOUT; s++) {
+    await sleep(1000);
+    timers[i].textContent = `${s}s / ${TIMEOUT}s`;
+    if (s >= seconds) return true;
+    if (waitingMsg) log(`${waitingMsg} (${s}s / ${TIMEOUT}s)`);
+  }
+  return false;
 }
 
 async function run(broken) {
   if (running) return;
   running = true;
   btnGood.disabled = btnBad.disabled = true;
-  stages.forEach((s) => (s.className = ""));
-  logEl.textContent = "Release v1.4.2 started.";
+  reset();
+  logEl.textContent = `[${stamp()}] Release ${NEW_VERSION} started. Timeout per stage: ${TIMEOUT}s`;
 
   for (let i = 0; i < stages.length; i++) {
-    stages[i].className = "run";
-    await sleep(750);
-    if (broken && i === stages.length - 1) {
-      stages[i].className = "fail";
-      log("Health check failed. New pods are not ready.");
-      await sleep(800);
-      log("Rolling back to the last stable version (v1.4.1).");
-      stages[4].className = "rolled";
-      await sleep(900);
-      log("Rollback finished. The cluster is running v1.4.1 again.");
+    const isHealth = i === stages.length - 1;
+
+    if (broken && isHealth) {
+      // Pods never become ready, so the health check runs out of time
+      const ok = await runStage(i, Infinity, "Waiting for new pods to become ready...");
+      if (!ok) {
+        stages[i].className = "fail";
+        timers[i].textContent = "timed out";
+        log(`TIMEOUT: health check did not pass within ${TIMEOUT}s.`);
+        log("Service is not stable.");
+        await sleep(900);
+        log(`Rolling back to previous version (${OLD_VERSION})...`);
+        stages[4].className = "rolled";
+        timers[4].textContent = `back to ${OLD_VERSION}`;
+        await sleep(1500);
+        log(`Rollback finished. Service is running ${OLD_VERSION} and is healthy.`);
+      }
     } else {
+      await runStage(i, duration[i]);
       stages[i].className = "ok";
+      timers[i].textContent = `done in ${duration[i]}s`;
       log(done[i]);
     }
   }
-  if (!broken) log("Release v1.4.2 is live.");
+
+  if (!broken) log(`Release ${NEW_VERSION} is live.`);
   running = false;
   btnGood.disabled = btnBad.disabled = false;
 }

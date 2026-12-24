@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=13" />
 </head>
 <body>
 
@@ -203,14 +203,41 @@
     <!-- PROOF OF WORK -->
     <section id="proof" class="wrap block">
       <h2>Proof of work</h2>
-      <p class="sub">Screenshots and samples from real work. Sensitive names, IDs and account numbers are hidden.</p>
+      <p class="sub">Example works. Each one was tested in a test account first, then the same process was implemented in the organization accounts.</p>
 
       <div class="proof-grid">
         <!-- Copy one <article> per example. Put images in the "proof" folder. -->
         <article class="proof featured">
-          <a class="shot-link" href="proof/grafana-cluster-overview.png" target="_blank" rel="noopener" title="Open full size">
-            <img class="shot" src="proof/grafana-cluster-overview.png" alt="Grafana cluster overview dashboard showing node count, tainted and dedicated nodes, running pods, pods with problems, and a node table with pod slots, CPU and memory usage." loading="lazy" />
-          </a>
+          <div class="dash" role="img" aria-label="Recreation of my Grafana cluster dashboard: 43 nodes, 0 not ready, 18 tainted, 18 dedicated, 624 pods running, 26 pods with problems, 11 deployments degraded, and a node table with class, taints, pods, pod slots, CPU and memory.">
+            <p class="dash-title">1 · Cluster overview</p>
+            <div class="tiles">
+              <div class="tile g"><span>Nodes</span><b>43</b></div>
+              <div class="tile g"><span>Nodes NotReady</span><b>0</b></div>
+              <div class="tile g"><span>Tainted nodes</span><b>18</b></div>
+              <div class="tile g"><span>Dedicated nodes</span><b>18</b></div>
+              <div class="tile g"><span>Pods running</span><b>624</b></div>
+              <div class="tile r"><span>Pods with problems</span><b>26</b></div>
+              <div class="tile r"><span>Deployments degraded</span><b>11</b></div>
+            </div>
+            <p class="dash-title">2 · Nodes: taint, shared/dedicated, capacity</p>
+            <div class="dash-table">
+              <table>
+                <thead>
+                  <tr><th>AZ</th><th>Class</th><th>Taint</th><th>Taints</th><th>Status</th><th>Pods</th><th>Max</th><th>Pod slots</th><th>CPU</th><th>Mem</th><th>CPU alloc</th><th>Mem alloc</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>us-east-1b</td><td class="cls sh">shared</td><td class="tn un">Untainted</td><td></td><td class="st">Ready</td><td>17</td><td>17</td><td><i class="bar hi" style="--v:100%"></i>100%</td><td>4.80%</td><td><i class="bar" style="--v:34%"></i>34.2%</td><td>1930 m</td><td>3.2 GiB</td></tr>
+                  <tr><td>us-east-1b</td><td class="cls dd">dedicated</td><td class="tn tt">Tainted</td><td class="taint">keydb=dedicated:NoSchedule</td><td class="st">Ready</td><td>9</td><td>58</td><td><i class="bar" style="--v:15.5%"></i>15.5%</td><td>0.90%</td><td><i class="bar" style="--v:1%"></i>1%</td><td>3920 m</td><td>29.8 GiB</td></tr>
+                  <tr><td>us-east-1b</td><td class="cls dd">dedicated</td><td class="tn tt">Tainted</td><td class="taint">app-tier=backend-api-deployment:NoSchedule</td><td class="st">Ready</td><td>8</td><td>29</td><td><i class="bar" style="--v:27.6%"></i>27.6%</td><td>0.80%</td><td><i class="bar" style="--v:7%"></i>7%</td><td>1930 m</td><td>7.0 GiB</td></tr>
+                  <tr><td>us-east-1b</td><td class="cls sh">shared</td><td class="tn un">Untainted</td><td></td><td class="st">Ready</td><td>28</td><td>29</td><td><i class="bar hi" style="--v:96.6%"></i>96.6%</td><td>4.50%</td><td><i class="bar" style="--v:28%"></i>28.4%</td><td>1930 m</td><td>6.9 GiB</td></tr>
+                  <tr><td>us-east-1b</td><td class="cls sh">shared</td><td class="tn un">Untainted</td><td></td><td class="st">Ready</td><td>17</td><td>17</td><td><i class="bar hi" style="--v:100%"></i>100%</td><td>4.10%</td><td><i class="bar" style="--v:38%"></i>37.9%</td><td>1930 m</td><td>3.2 GiB</td></tr>
+                  <tr><td>us-east-1b</td><td class="cls sh">shared</td><td class="tn un">Untainted</td><td></td><td class="st">Ready</td><td>17</td><td>29</td><td><i class="bar" style="--v:58.6%"></i>58.6%</td><td>3.10%</td><td><i class="bar" style="--v:15%"></i>15.4%</td><td>1930 m</td><td>6.9 GiB</td></tr>
+                  <tr><td>us-east-1c</td><td class="cls sh">shared</td><td class="tn un">Untainted</td><td></td><td class="st">Ready</td><td>30</td><td>58</td><td><i class="bar" style="--v:51.7%"></i>51.7%</td><td>27.8%</td><td><i class="bar warn" style="--v:83%"></i>82.8%</td><td>3920 m</td><td>14.4 GiB</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="dash-note">Recreated from my Grafana dashboard (ClickHouse data source).</p>
+          </div>
           <div class="proof-body">
             <span class="label">Observability · EKS</span>
             <h3>Kubernetes cluster dashboard: ClickHouse + Grafana</h3>
@@ -225,21 +252,71 @@
           </div>
         </article>
 
-        <article class="proof">
-          <div class="shot placeholder">Screenshot coming soon</div>
+        <article class="proof featured">
+          <div class="term" role="img" aria-label="Terminal showing the tagging tool files (accounts.txt, logs, run_all.sh, tag-script.py) and a scan result listing a network interface in us-east-2 missing the map-migrated tag. The resource ID is masked.">
+            <div class="term-bar"><i></i><i></i><i></i><span>central-account: ~/auto-tagging</span></div>
+<pre class="term-body"><span class="p">$</span> ls
+<span class="dir">__pycache__</span>  accounts.txt  <span class="dir">logs</span>  <span class="exe">run_all.sh</span>  tag-script.py
+
+<span class="p">$</span> ./run_all.sh    <span class="c"># runs on cron, assumes a role in each child account</span>
+
+ #   Resource Type        Name / ID                 Region      Missing Tags
+ --  -------------------  ------------------------  ----------  ------------
+ 1   Network Interface    eni-<span class="mask">0137••••••••••••</span>     us-east-2   <span class="warn">map-migrated</span>
+
+<span class="ok">✔ Tag applied. Summary written to logs/ (last 3 days kept).</span></pre>
+            <p class="dash-note">Recreated from a test account run. Resource ID masked, account IDs removed.</p>
+          </div>
           <div class="proof-body">
-            <span class="label">Example 2</span>
-            <h3>Title of the work</h3>
-            <p>One or two sentences on what this shows and why it matters.</p>
+            <span class="label">Automation · Capsa · multi-account</span>
+            <h3>Automatic resource tagging across 50+ AWS accounts</h3>
+            <p class="flow"><span>Central account</span> → <em>cross-account role</em> → <span>50+ child accounts</span> → <span>cron job tags resources</span></p>
+            <p>A scheduled job that finds AWS resources with missing tags and tags them, run from one central account across all child accounts.</p>
+            <ul class="proof-points">
+              <li><mark>Tested first in 2 test accounts</mark>, then the same process was rolled out to the Capsa AWS accounts.</li>
+              <li><mark>One central account, 50+ child accounts</mark>: the script assumes a cross-account role with custom policies, so nothing is installed in each account.</li>
+              <li><mark>Runs on a cron schedule</mark>: missing tags like <code>map-migrated</code> are found and applied automatically.</li>
+              <li><mark>Clear output and logs</mark>: each run lists resource type, ID, region and missing tags, and old logs are cleaned up so only the last 3 days stay.</li>
+            </ul>
           </div>
         </article>
 
-        <article class="proof">
-          <div class="shot placeholder">Screenshot coming soon</div>
+        <article class="proof featured">
+          <div class="cost" role="img" aria-label="Cost chart: lower environment bill went from 11,000 US dollars before to 7,600 US dollars after, a saving of 3,400 dollars or 31 percent. Below, a 24 hour schedule shows RDS running from 7 AM to 10 PM and stopped from 10 PM to 7 AM.">
+            <p class="cost-title">Lower environments (dev + QA) · AWS bill</p>
+            <div class="bars">
+              <div class="bar-row">
+                <span class="bar-label">Before</span>
+                <div class="bar-track"><div class="bar-fill before" style="--w:100%"><b>$11,000</b></div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">After</span>
+                <div class="bar-track"><div class="bar-fill after" style="--w:69.1%"><b>$7,600</b></div></div>
+              </div>
+            </div>
+            <p class="saving"><b>−$3,400</b> saved · <b>31%</b> lower</p>
+
+            <p class="cost-title">RDS schedule (Lambda)</p>
+            <div class="day" aria-hidden="true">
+              <div class="seg off" style="--s:0;  --e:7"><span>stopped</span></div>
+              <div class="seg on"  style="--s:7;  --e:22"><span>running</span></div>
+              <div class="seg off" style="--s:22; --e:24"></div>
+            </div>
+            <div class="hours" aria-hidden="true">
+              <span style="--h:0">12 AM</span><span style="--h:7">7 AM</span><span style="--h:12">12 PM</span><span style="--h:22">10 PM</span>
+            </div>
+            <p class="dash-note">Reference chart built from the before and after billing figures.</p>
+          </div>
           <div class="proof-body">
-            <span class="label">Example 3</span>
-            <h3>Title of the work</h3>
-            <p>One or two sentences on what this shows and why it matters.</p>
+            <span class="label">Cost optimization · dev &amp; QA</span>
+            <h3>Cutting lower-environment AWS costs from $11,000 to $7,600</h3>
+            <p class="flow"><span>EventBridge schedule</span> → <span>Lambda</span> → <em>stop / start</em> → <span>RDS</span></p>
+            <p>Two changes applied to all lower environments (dev and QA) across projects. Production was not touched.</p>
+            <ul class="proof-points">
+              <li><mark>RDS stops at 10 PM and starts at 7 AM</mark>: a Lambda function runs on a schedule, so databases are off for 9 hours every night when nobody uses them.</li>
+              <li><mark>All resources moved to a single AZ</mark>: dev and QA no longer pay for cross-AZ data transfer or duplicate resources across zones.</li>
+              <li><mark>Bill down from $11,000 to $7,600</mark>: <mark>$3,400 saved (31%)</mark> on lower environments.</li>
+            </ul>
           </div>
         </article>
       </div>
@@ -320,6 +397,6 @@
   </main>
 
   <footer class="wrap">© <span id="year"></span> Gopineedi Chaithanya</footer>
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>
