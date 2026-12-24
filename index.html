@@ -3,80 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio of Your Name - Developer" />
-  <title>Your Name | Portfolio</title>
+  <meta name="description" content="Gopineedi Chaithanya, DevOps and DevSecOps engineer working with AWS, Kubernetes, Terraform and CI/CD." />
+  <title>Gopineedi Chaithanya, DevOps Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="nav">
-    <a href="#home" class="logo">YourName</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
-    <nav id="navLinks">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-      <button id="themeBtn" aria-label="Toggle theme">🌓</button>
-    </nav>
-  </header>
+  <div class="page">
 
-  <main>
-    <section id="home" class="hero">
-      <p class="eyebrow">Hello, I'm</p>
-      <h1>Your Name</h1>
-      <h2>Web Developer</h2>
-      <p>I build fast, simple and useful web applications.</p>
-      <div class="actions">
-        <a class="btn" href="#projects">View Projects</a>
-        <a class="btn outline" href="#contact">Contact Me</a>
-      </div>
-    </section>
+    <header class="top">
+      <a class="mark" href="#top">G. Chaithanya</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#numbers">Results</a>
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#rollback">Rollback demo</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button id="themeBtn" type="button">Dark</button>
+      </nav>
+    </header>
 
-    <section id="about">
-      <h3>About Me</h3>
-      <p>Write 2-3 sentences about yourself: your background, what you enjoy building, and what you are looking for.</p>
-    </section>
+    <main id="top">
+      <section class="intro">
+        <p class="small">DevOps &amp; DevSecOps engineer · Bengaluru, India</p>
+        <h1>Gopineedi Chaithanya</h1>
+        <p class="lede">I work on the part of software that happens after the code is written: getting it onto AWS, keeping it running, and making a bad release easy to undo.</p>
+        <p class="links">
+          <a href="mailto:chaithanyagopineedi@gmail.com">chaithanyagopineedi@gmail.com</a>
+          <a href="https://github.com/chaithanya33" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/chaithanya-gopineedi" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </section>
 
-    <section id="skills">
-      <h3>Skills</h3>
-      <ul class="chips">
-        <li>HTML</li><li>CSS</li><li>JavaScript</li>
-        <li>Git &amp; GitHub</li><li>React</li><li>Node.js</li>
-      </ul>
-    </section>
+      <section id="about">
+        <h2>About</h2>
+        <p>I have a little over a year of hands-on production experience on AWS. Most of it is on Amazon EKS, Terraform and CI/CD pipelines for live services with real customers.</p>
+        <p>At Ryval-x I wrote one GitHub Actions workflow that handles deployments for dev, UAT and prod. If a new release isn't stable, it goes back to the last stable version without anyone having to step in.</p>
+        <p>I'm comfortable with containers, infrastructure as code and monitoring. I'm now learning MLOps.</p>
+      </section>
 
-    <section id="projects">
-      <h3>Projects</h3>
-      <div class="grid">
-        <article class="card">
-          <h4>Project One</h4>
-          <p>Short description of what it does and the tech used.</p>
-          <a href="https://github.com/your-username/project-one" target="_blank" rel="noopener">Source</a>
+      <section id="numbers">
+        <h2>Results so far</h2>
+        <p class="note">Numbers from my work on the Pickwinners project.</p>
+        <ul class="numbers">
+          <li><b>3x</b><span>faster pod scheduling after moving node groups to Karpenter</span></li>
+          <li><b>30%</b><span>lower idle compute cost, from just-in-time provisioning and consolidation</span></li>
+          <li><b>50+</b><span>microservices now deploy from one shared CI/CD template</span></li>
+          <li><b>1 hour</b><span>to onboard a new service, instead of writing a pipeline for it</span></li>
+          <li><b>60%</b><span>faster troubleshooting after setting up ClickHouse and Grafana</span></li>
+          <li><b>30 min</b><span>for a Kafka setup on Kubernetes that used to take 2 hours by hand</span></li>
+          <li><b>50%</b><span>better application efficiency by tuning Puma workers and threads</span></li>
+          <li><b>$60/mo</b><span>saved by deleting cloud resources that no workload was using</span></li>
+        </ul>
+      </section>
+
+      <section id="work">
+        <h2>Work</h2>
+        <div class="job">
+          <div class="job-head">
+            <h3>DevOps &amp; DevSecOps Engineer, Ryval-x</h3>
+            <span class="when">Dec 2025 to present · Bengaluru</span>
+          </div>
+          <p class="small">Project: Pickwinners</p>
+          <ul class="plain">
+            <li>Moved managed node groups to Karpenter, which made pod scheduling 3x faster and cut idle compute cost by 30%.</li>
+            <li>Built one GitHub Actions workflow for dev, UAT and prod, with automatic rollback to the previous stable version.</li>
+            <li>Replaced per-service pipeline configs with a common CI/CD template used by 50+ microservices.</li>
+            <li>Scripted Kafka deployment on Kubernetes using StatefulSets, persistent volumes and headless services.</li>
+            <li>Set up ClickHouse and Grafana dashboards for pod and server CPU and memory, pods per node, and dedicated versus shared nodes. A separate alert channel reports deployment errors.</li>
+            <li>Wrote scripts that find and delete orphaned cloud resources.</li>
+            <li>Wrote modular Terraform for IAM, VPC, EKS and S3 with least-privilege policies. Rolled out AWS IAM Identity Center SSO so people no longer share credentials.</li>
+            <li>Tuned Puma worker and thread settings in the Dockerfile (up to 8 workers) so requests run in parallel.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+
+        <article class="proj">
+          <div class="job-head">
+            <h3>Azure to AWS data platform migration (Capsa)</h3>
+            <span class="when">Dec 2025 to present · client project</span>
+          </div>
+          <p class="stack">AWS Glue, S3, CloudWatch, medallion architecture</p>
+          <ul class="plain">
+            <li>Moved data workloads from Azure to AWS and built a bronze/silver/gold lakehouse on S3 with AWS Glue ETL jobs.</li>
+            <li>Traced Glue job failures in UAT and production through CloudWatch Logs and fixed them before cutover.</li>
+            <li>Automated 50 AWS accounts from one central account using cross-account roles and custom policies. A cron job applies common tags, and a cleanup script keeps only the last 3 days of execution summaries.</li>
+          </ul>
         </article>
-        <article class="card">
-          <h4>Project Two</h4>
-          <p>Short description of what it does and the tech used.</p>
-          <a href="https://github.com/your-username/project-two" target="_blank" rel="noopener">Source</a>
-        </article>
-        <article class="card">
-          <h4>Project Three</h4>
-          <p>Short description of what it does and the tech used.</p>
-          <a href="https://github.com/your-username/project-three" target="_blank" rel="noopener">Source</a>
-        </article>
-      </div>
-    </section>
 
-    <section id="contact">
-      <h3>Contact</h3>
-      <p>
-        <a href="mailto:you@example.com">you@example.com</a> ·
-        <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="https://linkedin.com/in/your-username" target="_blank" rel="noopener">LinkedIn</a>
-      </p>
-    </section>
-  </main>
+        <article class="proj">
+          <div class="job-head">
+            <h3>Scoutflix</h3>
+            <span class="when">Feb 2026 to present</span>
+          </div>
+          <p class="stack">Terraform, ECS Fargate, GitHub Actions</p>
+          <ul class="plain">
+            <li>Provisioned the VPC, IAM permissions and an ECS Fargate cluster with Terraform.</li>
+            <li>Set up GitHub Actions workflows that deploy 2 services to UAT and production.</li>
+          </ul>
+        </article>
+      </section>
 
-  <footer>© <span id="year"></span> Your Name</footer>
+      <section id="rollback">
+        <h2>How the rollback works</h2>
+        <p>A small simulation of the workflow I built. Run a good release, then a broken one, and watch what happens at the health check.</p>
+        <div class="buttons">
+          <button type="button" id="runGood">Deploy a good release</button>
+          <button type="button" id="runBad" class="alt">Deploy a broken release</button>
+        </div>
+        <ol class="stages" id="pipe">
+          <li>Commit</li>
+          <li>Build and test</li>
+          <li>SonarQube scan</li>
+          <li>Push image</li>
+          <li>Deploy to EKS</li>
+          <li>Health check</li>
+        </ol>
+        <pre class="log" id="pipeLog">Nothing has run yet.</pre>
+      </section>
+
+      <section id="skills">
+        <h2>Skills</h2>
+        <dl class="skills">
+          <dt>AWS</dt>
+          <dd>EC2, VPC, S3, IAM, IRSA, Lambda, RDS, Route 53, ELB/ALB, CloudWatch, Secrets Manager, Systems Manager, Glue</dd>
+          <dt>Containers</dt>
+          <dd>Docker, Kubernetes, Helm, Amazon EKS, ECS, Karpenter, blue-green and canary deployments</dd>
+          <dt>CI/CD and IaC</dt>
+          <dd>GitHub Actions, Jenkins, Terraform, Git</dd>
+          <dt>Monitoring</dt>
+          <dd>Prometheus, Grafana, ClickHouse, Alertmanager, CloudWatch</dd>
+          <dt>Security</dt>
+          <dd>IAM least privilege, SonarQube (SAST), OIDC, secrets rotation, vulnerability remediation</dd>
+          <dt>Scripting</dt>
+          <dd>Linux, Windows, Bash, Python, YAML</dd>
+        </dl>
+      </section>
+
+      <section id="education">
+        <h2>Education and certifications</h2>
+        <div class="job-head">
+          <h3>Centurion University of Technology and Management</h3>
+          <span class="when">2021 to 2025</span>
+        </div>
+        <p>B.Tech, Electronics &amp; Communication Engineering. CGPA 7.8 / 10.</p>
+        <p class="spaced">Certifications: AWS Certified Cloud Practitioner. NPTEL Cloud Computing.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>If you're hiring for a DevOps or cloud role, or want to talk about a project, email me.</p>
+        <p class="links big">
+          <a href="mailto:chaithanyagopineedi@gmail.com">chaithanyagopineedi@gmail.com</a>
+        </p>
+        <p class="links">
+          <a href="https://www.linkedin.com/in/chaithanya-gopineedi" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/chaithanya33" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </section>
+    </main>
+
+    <footer>© <span id="year"></span> Gopineedi Chaithanya</footer>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
