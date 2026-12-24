@@ -1,0 +1,72 @@
+:root {
+  --bg: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --card: #f3f4f6;
+  --accent: #2563eb;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --card: #1e293b;
+  --accent: #60a5fa;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 2rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--card);
+}
+.logo { font-weight: 700; font-size: 1.2rem; }
+.nav nav { display: flex; gap: 1.2rem; align-items: center; }
+.nav button { background: none; border: none; cursor: pointer; font-size: 1.2rem; color: var(--text); }
+.menu-btn { display: none; }
+
+section { max-width: 900px; margin: 0 auto; padding: 4rem 1.5rem; }
+section h3 { font-size: 1.8rem; margin-bottom: 1rem; }
+
+.hero { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+.hero h1 { font-size: 3rem; }
+.hero h2 { color: var(--accent); margin-bottom: 1rem; }
+.eyebrow { color: var(--muted); }
+.actions { margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn {
+  padding: .7rem 1.4rem; border-radius: 8px;
+  background: var(--accent); color: #fff; border: 2px solid var(--accent);
+}
+.btn.outline { background: transparent; color: var(--accent); }
+
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips li { background: var(--card); padding: .4rem .9rem; border-radius: 999px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+.card { background: var(--card); padding: 1.3rem; border-radius: 12px; transition: transform .2s; }
+.card:hover { transform: translateY(-4px); }
+.card h4 { margin-bottom: .4rem; }
+.card p { color: var(--muted); margin-bottom: .6rem; }
+
+footer { text-align: center; padding: 2rem; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .menu-btn { display: block; }
+  .nav nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; background: var(--bg); padding: 1rem 2rem;
+    border-bottom: 1px solid var(--card);
+  }
+  .nav nav.open { display: flex; }
+  .hero h1 { font-size: 2.2rem; }
+}

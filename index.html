@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Your Name - Developer" />
+  <title>Your Name | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a href="#home" class="logo">YourName</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
+    <nav id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button id="themeBtn" aria-label="Toggle theme">🌓</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <p class="eyebrow">Hello, I'm</p>
+      <h1>Your Name</h1>
+      <h2>Web Developer</h2>
+      <p>I build fast, simple and useful web applications.</p>
+      <div class="actions">
+        <a class="btn" href="#projects">View Projects</a>
+        <a class="btn outline" href="#contact">Contact Me</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h3>About Me</h3>
+      <p>Write 2-3 sentences about yourself: your background, what you enjoy building, and what you are looking for.</p>
+    </section>
+
+    <section id="skills">
+      <h3>Skills</h3>
+      <ul class="chips">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li>
+        <li>Git &amp; GitHub</li><li>React</li><li>Node.js</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h3>Projects</h3>
+      <div class="grid">
+        <article class="card">
+          <h4>Project One</h4>
+          <p>Short description of what it does and the tech used.</p>
+          <a href="https://github.com/your-username/project-one" target="_blank" rel="noopener">Source</a>
+        </article>
+        <article class="card">
+          <h4>Project Two</h4>
+          <p>Short description of what it does and the tech used.</p>
+          <a href="https://github.com/your-username/project-two" target="_blank" rel="noopener">Source</a>
+        </article>
+        <article class="card">
+          <h4>Project Three</h4>
+          <p>Short description of what it does and the tech used.</p>
+          <a href="https://github.com/your-username/project-three" target="_blank" rel="noopener">Source</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h3>Contact</h3>
+      <p>
+        <a href="mailto:you@example.com">you@example.com</a> ·
+        <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://linkedin.com/in/your-username" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Your Name</footer>
+  <script src="script.js"></script>
+</body>
+</html>
