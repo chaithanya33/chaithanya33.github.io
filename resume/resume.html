@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Gopineedi Chaithanya - Resume</title>
+<style>
+  @page { size: A4; margin: 10mm 13mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Lato", Calibri, "Segoe UI", Arial, sans-serif; font-size: 9.6pt; line-height: 1.26; color: #111; }
+  a { color: #1a5fb4; text-decoration: none; }
+  header { text-align: center; margin-bottom: 6pt; }
+  h1 { font-size: 20pt; font-weight: 700; }
+  .title { font-size: 10.5pt; margin-top: 2pt; }
+  .contact { font-size: 9.5pt; margin-top: 2pt; }
+  h2 { font-size: 11.5pt; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid #555; padding-bottom: 1pt; margin: 6pt 0 3pt; }
+  ul { padding-left: 16pt; }
+  li { margin-bottom: 1pt; }
+  .row { display: flex; justify-content: space-between; gap: 10pt; }
+  .skills p { margin-bottom: 1.5pt; }
+  .sub { margin-top: 4pt; }
+  em { font-style: italic; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Gopineedi Chaithanya</h1>
+    <p class="title">DevOps &amp; DevSecOps Engineer &nbsp;|&nbsp; AWS · Kubernetes · Terraform · CI/CD · Observability</p>
+    <p class="contact">
+      <a href="tel:+918688238211">+91 8688238211</a> •
+      <a href="mailto:chaithanyagopineedi@gmail.com">chaithanyagopineedi@gmail.com</a> •
+      <a href="https://www.linkedin.com/in/chaithanya-gopineedi">linkedin.com/in/chaithanya-gopineedi</a> •
+      <a href="https://github.com/chaithanya33">github.com/chaithanya33</a>
+    </p>
+  </header>
+
+  <h2>Summary</h2>
+  <ul>
+    <li><b>DevOps &amp; DevSecOps Engineer</b> with <b>1+ year</b> of hands-on production experience on AWS, working with Amazon EKS, Terraform IaC and secure CI/CD pipelines for live, customer-facing services.</li>
+    <li>Built common <b>GitHub Actions</b> deployment workflows for the Pickwinners project, with an <b>automatic rollback</b> – if a new release is not stable, the pipeline moves back to the last stable version.</li>
+    <li>Strong in containers, IaC and observability – Docker, Kubernetes, Prometheus/Grafana, ClickHouse, Bash and Python. Currently learning <b>MLOps</b> workflows.</li>
+  </ul>
+
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <p><b>Cloud (AWS):</b> EC2, VPC, S3, IAM, IRSA, Lambda, RDS, Route 53, ELB/ALB, CloudWatch, Secrets Manager, Systems Manager (SSM), AWS Glue</p>
+    <p><b>Containers &amp; Orchestration:</b> Docker, Kubernetes, Helm, Amazon EKS, ECS, Karpenter, Blue-Green &amp; Canary Deployments</p>
+    <p><b>CI/CD &amp; IaC:</b> GitHub Actions, Jenkins, Terraform, Git</p>
+    <p><b>Observability:</b> Prometheus, Grafana, ClickHouse, Alertmanager, AWS CloudWatch</p>
+    <p><b>Security &amp; DevSecOps:</b> IAM least-privilege, SonarQube (SAST), OIDC, Secrets Rotation, Vulnerability Remediation</p>
+    <p><b>Scripting &amp; OS:</b> Linux, Windows, Bash, Python, YAML</p>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="row"><b>Company: Ryval-x</b><span>Bengaluru, India</span></div>
+  <div class="row"><b>Project: Pickwinners</b><span>Dec 2025 – Present &nbsp;(1 year 1 month)</span></div>
+  <ul>
+    <li>Moved managed node groups to <b>Karpenter</b>, which made pod scheduling <b>3x faster</b> and cut idle compute cost by <b>30%</b> through just-in-time provisioning and consolidation.</li>
+    <li>Created one common GitHub Actions workflow used for <b>dev, UAT and prod</b>, with <b>automatic rollback</b> to the previous stable version when a new release is not stable.</li>
+    <li>Standardized deployment for <b>50+ microservices</b> by making a common CI/CD workflow template, replacing per-service pipeline configs and bringing new-service onboarding down to <b>1 hour</b>.</li>
+    <li>Automated <b>Kafka</b> deployment on Kubernetes with a scripted setup (StatefulSets, persistent volumes, headless services), reducing manual work from 2 hours to <b>30 minutes</b>.</li>
+    <li>Set up <b>ClickHouse and Grafana</b> monitoring, making troubleshooting <b>60% faster</b>. Dashboards track pod/server CPU and memory, pods per node and dedicated vs shared nodes; a separate alert channel reports deployment errors.</li>
+    <li>Wrote scripts to find and delete orphaned cloud resources not attached to any active workload, saving <b>$60</b> per month in cloud cost.</li>
+    <li>Wrote modular <b>Terraform</b> for IAM, VPC, EKS and S3 with least-privilege policies, and rolled out <b>AWS IAM Identity Center SSO</b> to remove shared credentials.</li>
+    <li>Tuned Puma worker and thread settings in the <b>Dockerfile</b> (up to 8 workers) so requests run in parallel, improving application efficiency by <b>50%</b> on the same instance type.</li>
+  </ul>
+
+  <h2>Key Projects</h2>
+  <p><b>Client Project:</b></p>
+  <div class="row"><span><b>Azure → AWS Data Platform Migration (Capsa)</b> &nbsp;| &nbsp;<em>AWS Glue, S3, CloudWatch, Medallion Architecture</em></span><span>Dec 2025 – Present</span></div>
+  <ul>
+    <li>Migrated data workloads from Azure to AWS and built a <b>medallion (bronze/silver/gold) lakehouse</b> on S3 with AWS Glue ETL jobs.</li>
+    <li>Found and fixed Glue job failures in UAT and production by tracing errors in <b>CloudWatch Logs</b>, making pipelines stable before cutover.</li>
+    <li>Automated <b>50 AWS accounts</b> from one central account using cross-account roles and custom policies. A scheduled <b>cron job</b> applies common tags, and a cleanup script removes old logs (keeps only last 3 days of execution summaries), lowering resource usage.</li>
+  </ul>
+  <div class="row sub"><span><b>Scoutflix</b> &nbsp;| &nbsp;<em>Terraform, ECS Fargate, GitHub Actions</em></span><span>Feb 2026 – Present</span></div>
+  <ul>
+    <li>Provisioned the infrastructure with <b>Terraform</b> – VPC, IAM permissions and an <b>ECS Fargate</b> cluster.</li>
+    <li>Set up <b>GitHub Actions</b> workflows to deploy 2 services to UAT and production.</li>
+  </ul>
+
+  <h2>Education</h2>
+  <div class="row"><b>Centurion University of Technology and Management</b><span>2021 – 2025</span></div>
+  <p><em>B.Tech, Electronics &amp; Communication Engineering — CGPA: 7.8 / 10</em></p>
+
+  <h2>Certifications</h2>
+  <p>
+    <b>AWS Certified Cloud Practitioner</b> — <a href="https://www.credly.com/badges/b7ed4536-47f3-457c-98f9-3733d6285306/linked_in_profile"><u>View</u></a>
+    &nbsp;•&nbsp;
+    <b>NPTEL Cloud Computing</b> — Certified — <a href="https://drive.google.com/file/d/1dozzu8iYmngAs-AoqAPAYdnCkW27LXce/view?usp=drivesdk"><u>View</u></a>
+  </p>
+</body>
+</html>

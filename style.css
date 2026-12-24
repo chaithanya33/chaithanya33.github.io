@@ -251,6 +251,9 @@ mark { background: var(--yellow); color: #1c1a16; padding: 0 .25em; border-radiu
 }
 .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
 .btn.plain { background: var(--card); color: var(--ink); }
+.btn.resume { background: var(--yellow); color: #1c1a16; }
+[data-theme="dark"] .btn.resume { color: var(--ink); }
+.contact .btn.resume { margin: .4rem 0 1.4rem; border-color: var(--bg); box-shadow: 4px 4px 0 var(--accent); }
 .tools { display: flex; flex-wrap: wrap; gap: .5rem; }
 .tools li { font-family: "JetBrains Mono", monospace; font-size: .78rem; border: 1.5px solid var(--ink); border-radius: 999px; padding: .12rem .75rem; background: var(--card); }
 .tools li:nth-child(odd) { transform: rotate(-1.5deg); }
