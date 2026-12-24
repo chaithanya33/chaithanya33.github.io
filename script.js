@@ -28,7 +28,7 @@ const done = [
   "Build and unit tests passed",
   "SonarQube quality gate passed",
   "Image pushed to the registry",
-  "Deployed to EKS (dev, UAT, prod)",
+  "Deployed to EKS (dev, UAT)",
   "Health check passed",
 ];
 let running = false;
@@ -55,7 +55,7 @@ async function run(broken) {
       log("Rolling back to the last stable version (v1.4.1).");
       stages[4].className = "rolled";
       await sleep(900);
-      log("Rollback finished. Production is running v1.4.1 again.");
+      log("Rollback finished. The cluster is running v1.4.1 again.");
     } else {
       stages[i].className = "ok";
       log(done[i]);

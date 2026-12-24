@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -45,43 +45,24 @@
       </div>
 
       <figure class="diagram">
-        <svg viewBox="0 0 460 410" role="img" aria-label="Diagram: commit goes through GitHub Actions to ECR, then to EKS with Karpenter nodes, monitored in Grafana. A dashed line shows rollback to the last stable version.">
-          <defs>
-            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" class="ink-fill" />
-            </marker>
-          </defs>
+        <svg viewBox="0 0 460 300" role="img" aria-label="The DevOps lifecycle drawn as an infinity loop: plan, code, build, test, release, deploy, operate, monitor.">
+          <path class="loop" d="M230 150 C270 70 410 60 410 150 C410 240 270 230 230 150 C190 70 50 60 50 150 C50 240 190 230 230 150 Z" />
+          <path class="loop flow" d="M230 150 C270 70 410 60 410 150 C410 240 270 230 230 150 C190 70 50 60 50 150 C50 240 190 230 230 150 Z" />
 
-          <rect class="box" x="20" y="20" width="180" height="50" rx="6" />
-          <text class="t" x="110" y="50" text-anchor="middle">git push</text>
+          <text class="note" x="112" y="156" text-anchor="middle">dev</text>
+          <text class="note" x="348" y="156" text-anchor="middle">ops</text>
 
-          <rect class="box hot" x="250" y="20" width="190" height="50" rx="6" />
-          <text class="t" x="345" y="50" text-anchor="middle">GitHub Actions</text>
+          <g class="pill p-a"><rect x="94"  y="73"  width="62" height="26" rx="13" /><text x="125" y="91"  text-anchor="middle">Plan</text></g>
+          <g class="pill p-b"><rect x="19"  y="137" width="62" height="26" rx="13" /><text x="50"  y="155" text-anchor="middle">Code</text></g>
+          <g class="pill p-a"><rect x="94"  y="201" width="62" height="26" rx="13" /><text x="125" y="219" text-anchor="middle">Build</text></g>
+          <g class="pill p-b"><rect x="165" y="176" width="62" height="26" rx="13" /><text x="196" y="194" text-anchor="middle">Test</text></g>
 
-          <rect class="box" x="250" y="130" width="190" height="50" rx="6" />
-          <text class="t" x="345" y="160" text-anchor="middle">image in ECR</text>
-
-          <rect class="box" x="20" y="240" width="420" height="82" rx="6" />
-          <text class="t" x="36" y="264">EKS + Karpenter</text>
-          <rect class="pod" x="40"  y="280" width="34" height="26" rx="3" />
-          <rect class="pod" x="84"  y="280" width="34" height="26" rx="3" />
-          <rect class="pod" x="128" y="280" width="34" height="26" rx="3" />
-          <rect class="pod ghost" x="172" y="280" width="34" height="26" rx="3" />
-          <text class="s" x="420" y="296" text-anchor="end">nodes appear when needed</text>
-
-          <rect class="box" x="250" y="360" width="190" height="42" rx="6" />
-          <text class="t" x="345" y="386" text-anchor="middle">Grafana + ClickHouse</text>
-
-          <path class="line" d="M200 45 H246" marker-end="url(#ah)" />
-          <path class="line" d="M345 70 V126" marker-end="url(#ah)" />
-          <path class="line" d="M345 180 V236" marker-end="url(#ah)" />
-          <path class="line" d="M345 322 V356" marker-end="url(#ah)" />
-          <path class="line dash" d="M110 238 V76" marker-end="url(#ah)" />
-
-          <text class="note" x="122" y="150">health check fails?</text>
-          <text class="note" x="122" y="170">back to last stable.</text>
+          <g class="pill p-c"><rect x="233" y="98"  width="62" height="26" rx="13" /><text x="264" y="116" text-anchor="middle">Release</text></g>
+          <g class="pill p-d"><rect x="304" y="73"  width="62" height="26" rx="13" /><text x="335" y="91"  text-anchor="middle">Deploy</text></g>
+          <g class="pill p-c"><rect x="379" y="137" width="62" height="26" rx="13" /><text x="410" y="155" text-anchor="middle">Operate</text></g>
+          <g class="pill p-d"><rect x="304" y="201" width="62" height="26" rx="13" /><text x="335" y="219" text-anchor="middle">Monitor</text></g>
         </svg>
-        <figcaption>The path every release takes on Pickwinners.</figcaption>
+        <figcaption>The DevOps loop: it never really ends.</figcaption>
       </figure>
     </section>
 
@@ -113,7 +94,7 @@
         </div>
         <ul class="list">
           <li>Moved managed node groups to <b>Karpenter</b>, so pods schedule 3x faster and idle compute costs 30% less.</li>
-          <li>Built one <b>GitHub Actions</b> workflow for dev, UAT and prod. If a release isn't stable, it rolls back to the previous stable version on its own.</li>
+          <li>Built one <b>GitHub Actions</b> workflow for dev and UAT. If a release isn't stable, it rolls back to the previous stable version on its own.</li>
           <li>Replaced per-service pipeline configs with a common CI/CD template used by <b>50+ microservices</b>.</li>
           <li>Scripted <b>Kafka</b> deployment on Kubernetes with StatefulSets, persistent volumes and headless services.</li>
           <li>Set up <b>ClickHouse and Grafana</b> dashboards for pod and server CPU and memory, pods per node, and dedicated versus shared nodes. A separate alert channel reports deployment errors.</li>
