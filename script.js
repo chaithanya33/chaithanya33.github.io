@@ -115,3 +115,54 @@ async function run(broken) {
 }
 btnGood.addEventListener("click", () => run(false));
 btnBad.addEventListener("click", () => run(true));
+
+/* DevOps loop: a dot travels the loop and lights up each stage it passes */
+(function () {
+  const path = document.getElementById("loopPath");
+  const dot = document.getElementById("loopDot");
+  const now = document.getElementById("loopNow");
+  if (!path || !dot) return;
+
+  const pills = [...document.querySelectorAll(".diagram .pill")].map((g) => {
+    const r = g.querySelector("rect");
+    return {
+      g,
+      name: g.querySelector("text").textContent,
+      color: getComputedStyle(g).getPropertyValue("--c").trim(),
+      x: +r.getAttribute("x") + +r.getAttribute("width") / 2,
+      y: +r.getAttribute("y") + +r.getAttribute("height") / 2,
+    };
+  });
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { dot.style.display = "none"; return; }
+
+  const length = path.getTotalLength();
+  const LOOP_MS = 12000; // one full lap
+  let active = null;
+  let startTime = null;
+
+  function frame(t) {
+    if (startTime === null) startTime = t;
+    const progress = ((t - startTime) % LOOP_MS) / LOOP_MS;
+    const pt = path.getPointAtLength(progress * length);
+    dot.setAttribute("cx", pt.x);
+    dot.setAttribute("cy", pt.y);
+
+    // highlight the nearest stage when the dot is close to it
+    let best = null, bestDist = Infinity;
+    for (const p of pills) {
+      const d = Math.hypot(p.x - pt.x, p.y - pt.y);
+      if (d < bestDist) { bestDist = d; best = p; }
+    }
+    if (best && bestDist < 40 && best !== active) {
+      if (active) active.g.classList.remove("active");
+      best.g.classList.add("active");
+      active = best;
+      now.textContent = "now: " + best.name;
+      now.style.setProperty("--now", best.color);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();

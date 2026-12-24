@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="stylesheet" href="style.css?v=16" />
 </head>
 <body>
 
@@ -45,7 +45,14 @@
         <p class="kicker">DevOps &amp; DevSecOps engineer · Bengaluru</p>
         <p class="relocate"><span class="pulse"></span>Open to relocate</p>
         <h1>I make deployments <span class="hl">boring.</span></h1>
-        <p class="lede">Hi, I'm Chaithanya. I get software onto AWS, keep it running, and set things up so a bad release undoes itself. A boring release day is a good one.</p>
+        <p class="lede">Hi, I'm Chaithanya. I didn't start in software. I came from <b>Electronics &amp; Communication</b> and spent months asking one question: what should I learn? I tried Python, full stack and a few other paths, but nothing clicked until I found <b>cloud</b>. I earned my <b>NPTEL Cloud Computing</b> certificate, followed that curiosity into <b>DevOps</b>, and now I build pipelines where a bad release undoes itself.</p>
+
+        <ol class="journey" aria-label="My path into DevOps">
+          <li><span class="step-n">01</span>ECE</li>
+          <li><span class="step-n">02</span>Python &amp; full stack</li>
+          <li><span class="step-n">03</span>Cloud · NPTEL</li>
+          <li class="now"><span class="step-n">04</span>DevOps</li>
+        </ol>
         <div class="cta">
           <a class="btn" href="#projects">See my work</a>
           <a class="btn plain" href="mailto:chaithanyagopineedi@gmail.com">Email me</a>
@@ -56,24 +63,28 @@
       </div>
 
       <figure class="diagram">
-        <svg viewBox="0 0 460 300" role="img" aria-label="The DevOps lifecycle drawn as an infinity loop: plan, code, build, test, release, deploy, operate, monitor.">
-          <path class="loop" d="M230 150 C270 70 410 60 410 150 C410 240 270 230 230 150 C190 70 50 60 50 150 C50 240 190 230 230 150 Z" />
-          <path class="loop flow" d="M230 150 C270 70 410 60 410 150 C410 240 270 230 230 150 C190 70 50 60 50 150 C50 240 190 230 230 150 Z" />
+        <svg viewBox="0 0 460 300" role="img" aria-label="The DevOps lifecycle drawn as an infinity loop. A dot travels around it and lights up each stage in turn: plan, code, build, test, release, deploy, operate, monitor.">
+          <!-- dev loop (left) and ops loop (right), drawn separately so each gets its own colour -->
+          <path class="loop dev-loop" d="M230 150 C190 70 50 60 50 150 C50 240 190 230 230 150" />
+          <path class="loop ops-loop" d="M230 150 C270 70 410 60 410 150 C410 240 270 230 230 150" />
+          <!-- full path the dot follows -->
+          <path id="loopPath" class="loop-guide" d="M230 150 C190 70 50 60 50 150 C50 240 190 230 230 150 C270 70 410 60 410 150 C410 240 270 230 230 150" />
 
-          <text class="note" x="112" y="156" text-anchor="middle">dev</text>
-          <text class="note" x="348" y="156" text-anchor="middle">ops</text>
+          <text class="note dev" x="112" y="156" text-anchor="middle">dev</text>
+          <text class="note ops" x="348" y="156" text-anchor="middle">ops</text>
 
-          <g class="pill p-a"><rect x="94"  y="73"  width="62" height="26" rx="13" /><text x="125" y="91"  text-anchor="middle">Plan</text></g>
-          <g class="pill p-b"><rect x="19"  y="137" width="62" height="26" rx="13" /><text x="50"  y="155" text-anchor="middle">Code</text></g>
-          <g class="pill p-a"><rect x="94"  y="201" width="62" height="26" rx="13" /><text x="125" y="219" text-anchor="middle">Build</text></g>
-          <g class="pill p-b"><rect x="165" y="176" width="62" height="26" rx="13" /><text x="196" y="194" text-anchor="middle">Test</text></g>
+          <g class="pill s-plan"><rect x="94"  y="73"  width="62" height="26" rx="13" /><text x="125" y="91"  text-anchor="middle">Plan</text></g>
+          <g class="pill s-code"><rect x="19"  y="137" width="62" height="26" rx="13" /><text x="50"  y="155" text-anchor="middle">Code</text></g>
+          <g class="pill s-build"><rect x="94"  y="201" width="62" height="26" rx="13" /><text x="125" y="219" text-anchor="middle">Build</text></g>
+          <g class="pill s-test"><rect x="165" y="176" width="62" height="26" rx="13" /><text x="196" y="194" text-anchor="middle">Test</text></g>
+          <g class="pill s-release"><rect x="233" y="98"  width="62" height="26" rx="13" /><text x="264" y="116" text-anchor="middle">Release</text></g>
+          <g class="pill s-deploy"><rect x="304" y="73"  width="62" height="26" rx="13" /><text x="335" y="91"  text-anchor="middle">Deploy</text></g>
+          <g class="pill s-operate"><rect x="379" y="137" width="62" height="26" rx="13" /><text x="410" y="155" text-anchor="middle">Operate</text></g>
+          <g class="pill s-monitor"><rect x="304" y="201" width="62" height="26" rx="13" /><text x="335" y="219" text-anchor="middle">Monitor</text></g>
 
-          <g class="pill p-c"><rect x="233" y="98"  width="62" height="26" rx="13" /><text x="264" y="116" text-anchor="middle">Release</text></g>
-          <g class="pill p-d"><rect x="304" y="73"  width="62" height="26" rx="13" /><text x="335" y="91"  text-anchor="middle">Deploy</text></g>
-          <g class="pill p-c"><rect x="379" y="137" width="62" height="26" rx="13" /><text x="410" y="155" text-anchor="middle">Operate</text></g>
-          <g class="pill p-d"><rect x="304" y="201" width="62" height="26" rx="13" /><text x="335" y="219" text-anchor="middle">Monitor</text></g>
+          <circle id="loopDot" class="loop-dot" cx="230" cy="150" r="7" />
         </svg>
-        <figcaption>The DevOps loop: it never really ends.</figcaption>
+        <figcaption>The DevOps loop: it never really ends. <span id="loopNow" class="loop-now"></span></figcaption>
       </figure>
     </section>
 
@@ -228,7 +239,7 @@
                 <tbody>
                   <tr><td>us-east-1b</td><td class="cls sh">shared</td><td class="tn un">Untainted</td><td></td><td class="st">Ready</td><td>17</td><td>17</td><td><i class="bar hi" style="--v:100%"></i>100%</td><td>4.80%</td><td><i class="bar" style="--v:34%"></i>34.2%</td><td>1930 m</td><td>3.2 GiB</td></tr>
                   <tr><td>us-east-1b</td><td class="cls dd">dedicated</td><td class="tn tt">Tainted</td><td class="taint">keydb=dedicated:NoSchedule</td><td class="st">Ready</td><td>9</td><td>58</td><td><i class="bar" style="--v:15.5%"></i>15.5%</td><td>0.90%</td><td><i class="bar" style="--v:1%"></i>1%</td><td>3920 m</td><td>29.8 GiB</td></tr>
-                  <tr><td>us-east-1b</td><td class="cls dd">dedicated</td><td class="tn tt">Tainted</td><td class="taint">app-tier=backend-api-deployment:NoSchedule</td><td class="st">Ready</td><td>8</td><td>29</td><td><i class="bar" style="--v:27.6%"></i>27.6%</td><td>0.80%</td><td><i class="bar" style="--v:7%"></i>7%</td><td>1930 m</td><td>7.0 GiB</td></tr>
+                  <tr><td>us-east-1b</td><td class="cls dd">dedicated</td><td class="tn tt">Tainted</td><td class="taint">app-tier=<span class="mask">••••••••••••</span>:NoSchedule</td><td class="st">Ready</td><td>8</td><td>29</td><td><i class="bar" style="--v:27.6%"></i>27.6%</td><td>0.80%</td><td><i class="bar" style="--v:7%"></i>7%</td><td>1930 m</td><td>7.0 GiB</td></tr>
                   <tr><td>us-east-1b</td><td class="cls sh">shared</td><td class="tn un">Untainted</td><td></td><td class="st">Ready</td><td>28</td><td>29</td><td><i class="bar hi" style="--v:96.6%"></i>96.6%</td><td>4.50%</td><td><i class="bar" style="--v:28%"></i>28.4%</td><td>1930 m</td><td>6.9 GiB</td></tr>
                   <tr><td>us-east-1b</td><td class="cls sh">shared</td><td class="tn un">Untainted</td><td></td><td class="st">Ready</td><td>17</td><td>17</td><td><i class="bar hi" style="--v:100%"></i>100%</td><td>4.10%</td><td><i class="bar" style="--v:38%"></i>37.9%</td><td>1930 m</td><td>3.2 GiB</td></tr>
                   <tr><td>us-east-1b</td><td class="cls sh">shared</td><td class="tn un">Untainted</td><td></td><td class="st">Ready</td><td>17</td><td>29</td><td><i class="bar" style="--v:58.6%"></i>58.6%</td><td>3.10%</td><td><i class="bar" style="--v:15%"></i>15.4%</td><td>1930 m</td><td>6.9 GiB</td></tr>
@@ -397,6 +408,6 @@
   </main>
 
   <footer class="wrap">© <span id="year"></span> Gopineedi Chaithanya</footer>
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=16"></script>
 </body>
 </html>
