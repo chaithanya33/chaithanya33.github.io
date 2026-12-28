@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=21" />
+  <link rel="stylesheet" href="style.css?v=22" />
 </head>
 <body>
 
@@ -360,14 +360,44 @@
     <!-- SKILLS -->
     <section id="skills" class="wrap block">
       <h2>Skills</h2>
-      <div class="skills">
-        <div><h3>AWS</h3><p>EC2, VPC, S3, IAM, IRSA, Lambda, RDS, Route 53, ELB/ALB, CloudWatch, Secrets Manager, Systems Manager, Glue</p></div>
-        <div><h3>Containers</h3><p>Docker, Kubernetes, Helm, Amazon EKS, ECS, Karpenter, blue-green and canary deployments</p></div>
-        <div><h3>CI/CD and IaC</h3><p>GitHub Actions, Jenkins, Terraform, CloudFormation, Ansible, Git</p></div>
-        <div><h3>Monitoring</h3><p>Prometheus, Grafana, ClickHouse, Alertmanager, CloudWatch</p></div>
-        <div><h3>Security</h3><p>IAM least privilege, AWS WAF, Security Hub, GuardDuty, CloudTrail, SonarQube (SAST), OIDC, secrets rotation, vulnerability remediation</p></div>
-        <div><h3>Scripting</h3><p>Linux, Windows, Bash, Python, YAML</p></div>
+      <p class="sub">My core stack, each linked to where I used it in production. Click a card to see the proof.</p>
+
+      <div class="core-stack">
+        <a class="core-card c4" href="#proof"><b>AWS</b><span>31% lower dev &amp; QA bill</span></a>
+        <a class="core-card c2" href="#proof"><b>Kubernetes · EKS</b><span>43 nodes, 624 pods monitored</span></a>
+        <a class="core-card c1" href="#results"><b>Karpenter</b><span>3x faster pod scheduling</span></a>
+        <a class="core-card c3" href="#rollback"><b>GitHub Actions</b><span>Auto rollback, 50+ services</span></a>
+        <a class="core-card c4" href="#projects"><b>Terraform</b><span>VPC, IAM, EKS, ECS as code</span></a>
+        <a class="core-card c2" href="#proof"><b>Grafana · ClickHouse</b><span>60% faster troubleshooting</span></a>
       </div>
+
+      <div class="skills">
+        <div>
+          <h3>AWS</h3>
+          <ul class="chips"><li class="core">EC2</li><li class="core">VPC</li><li class="core">S3</li><li class="core">IAM</li><li>IRSA</li><li class="core">Lambda</li><li class="core">RDS</li><li>Route 53</li><li>ELB/ALB</li><li>CloudWatch</li><li>Secrets Manager</li><li>Systems Manager</li><li>Glue</li></ul>
+        </div>
+        <div>
+          <h3>Containers</h3>
+          <ul class="chips"><li class="core">Docker</li><li class="core">Kubernetes</li><li class="core">Amazon EKS</li><li class="core">Karpenter</li><li>Helm</li><li>ECS</li><li>Blue-green</li><li>Canary</li></ul>
+        </div>
+        <div>
+          <h3>CI/CD and IaC</h3>
+          <ul class="chips"><li class="core">GitHub Actions</li><li class="core">Terraform</li><li>Jenkins</li><li>CloudFormation</li><li>Ansible</li><li>Git</li></ul>
+        </div>
+        <div>
+          <h3>Monitoring</h3>
+          <ul class="chips"><li class="core">Grafana</li><li class="core">ClickHouse</li><li>Prometheus</li><li>Alertmanager</li><li>CloudWatch</li></ul>
+        </div>
+        <div>
+          <h3>Security</h3>
+          <ul class="chips"><li class="core">IAM least privilege</li><li class="core">SonarQube (SAST)</li><li>AWS WAF</li><li>Security Hub</li><li>GuardDuty</li><li>CloudTrail</li><li>OIDC</li><li>Secrets rotation</li><li>Vulnerability remediation</li></ul>
+        </div>
+        <div>
+          <h3>Scripting</h3>
+          <ul class="chips"><li class="core">Bash</li><li class="core">Python</li><li>Linux</li><li>Windows</li><li>YAML</li></ul>
+        </div>
+      </div>
+      <p class="chip-key"><span class="chips"><span class="core">Filled</span></span> used daily in production &nbsp; <span class="chips"><span>Outline</span></span> worked with</p>
       <p class="learning">Currently learning: <span class="hl">MLOps</span> workflows.</p>
     </section>
 

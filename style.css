@@ -341,6 +341,27 @@ mark { background: var(--yellow); color: #1c1a16; padding: 0 .25em; border-radiu
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem 2rem; margin-top: 1.4rem; }
 .skills h3 { font-size: 1.1rem; border-bottom: 2px solid var(--ink); padding-bottom: .3rem; margin-bottom: .5rem; display: inline-block; }
 .skills p { color: var(--muted); font-size: .94rem; }
+
+/* Core stack cards */
+.core-stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.4rem 0 2.4rem; }
+.core-card {
+  display: block; text-decoration: none; color: #1c1a16;
+  border: 2px solid var(--ink); border-radius: 10px; padding: .9rem 1.1rem;
+  box-shadow: 4px 4px 0 var(--ink); transition: transform .12s, box-shadow .12s;
+}
+.core-card b { display: block; font-family: "Fraunces", serif; font-weight: 800; font-size: 1.25rem; line-height: 1.2; }
+.core-card span { display: block; margin-top: .25rem; font-size: .88rem; }
+.core-card span::after { content: " →"; font-weight: 700; }
+.core-card:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+
+/* Skill chips */
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chips li, .chips span { font-size: .82rem; padding: .12rem .6rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); }
+.chips .core { background: var(--accent); color: #fff; font-weight: 600; }
+.chip-key { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1.4rem; font-size: .85rem; color: var(--muted); }
+.chip-key .chips { display: inline-flex; }
+@media (max-width: 920px) { .core-stack { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .core-stack { grid-template-columns: 1fr; } }
 .learning { margin-top: 2rem; font-family: "Fraunces", serif; font-size: 1.15rem; }
 
 .certs { margin-top: .9rem; }
