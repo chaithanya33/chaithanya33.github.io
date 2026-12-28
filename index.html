@@ -5,10 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Gopineedi Chaithanya, DevOps and DevSecOps engineer working with AWS, Kubernetes, Terraform and CI/CD." />
   <title>Gopineedi Chaithanya, DevOps Engineer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta name="theme-color" content="#1f5c58" />
+  <link rel="canonical" href="https://chaithanya33.github.io/" />
+
+  <!-- Link preview for LinkedIn, WhatsApp, X and others -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chaithanya33.github.io/" />
+  <meta property="og:title" content="Gopineedi Chaithanya, DevOps &amp; DevSecOps Engineer" />
+  <meta property="og:description" content="DevOps &amp; DevSecOps engineer in Bengaluru working with AWS, Kubernetes, Terraform and GitHub Actions. Open to DevOps, SRE and Cloud roles." />
+  <meta property="og:image" content="https://chaithanya33.github.io/images/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Gopineedi Chaithanya, DevOps &amp; DevSecOps engineer. Releases that fix themselves." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=32" />
+  <link rel="stylesheet" href="style.css?v=33" />
 </head>
 <body>
 
@@ -27,7 +42,8 @@
   <header class="top">
     <div class="wrap topbar">
       <a class="mark" href="#top" aria-label="Gopineedi Chaithanya, back to top"><span class="type-name" id="typeName">GOPINEEDI CHAITHANYA</span><span class="mark-dot">.</span></a>
-      <nav>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="siteNav">
         <a href="#story">My story</a>
         <a href="#results">Results</a>
         <a href="#work">Work Experience</a>
@@ -45,11 +61,15 @@
     <!-- HERO -->
     <section class="hero wrap">
       <div class="hero-text">
-        <figure class="avatar">
-          <img src="images/profile.jpg" alt="Portrait of Gopineedi Chaithanya" width="220" height="220" onerror="this.parentNode.hidden=true" />
-        </figure>
-        <p class="kicker">DevOps &amp; DevSecOps engineer · Bengaluru</p>
-        <p class="relocate"><span class="pulse"></span>Open to relocate</p>
+        <div class="hero-id">
+          <figure class="avatar">
+            <img src="images/profile.jpg" alt="Portrait of Gopineedi Chaithanya" width="150" height="150" onerror="this.parentNode.hidden=true" />
+          </figure>
+          <div>
+            <p class="kicker">DevOps &amp; DevSecOps engineer · Bengaluru</p>
+            <p class="relocate"><span class="pulse"></span>Open to relocate</p>
+          </div>
+        </div>
         <h1>Releases that <span class="hl">fix themselves.</span></h1>
         <p class="lede">I'm Chaithanya, a <b>DevOps &amp; DevSecOps engineer</b> in Bengaluru. I run <b>Kubernetes on AWS</b>, write <b>Terraform</b>, and build <b>GitHub Actions</b> pipelines for 50+ microservices. When a release breaks, it rolls back on its own, and production stays up.</p>
 
@@ -68,7 +88,7 @@
 
         <ul class="proofbar">
           <li><b>3x</b>faster pod scheduling</li>
-          <li><b>23</b>microservices on one shared pipeline</li>
+          <li><b>23</b>microservices on one pipeline</li>
           <li><b>31%</b>lower dev &amp; QA bill</li>
         </ul>
         <div class="cta">
@@ -527,6 +547,6 @@
     </span>
   </footer>
   <script data-goatcounter="https://chaithanya33.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script src="script.js?v=23"></script>
+  <script src="script.js?v=24"></script>
 </body>
 </html>

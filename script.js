@@ -4,6 +4,21 @@ localStorage.removeItem("theme");
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+/* Phone menu: the ☰ button opens and closes the nav; picking a link closes it. */
+(function phoneMenu() {
+  const btn = document.getElementById("menuBtn");
+  const nav = document.getElementById("siteNav");
+  if (!btn || !nav) return;
+  const setOpen = (open) => {
+    nav.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  btn.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+})();
+
 /* Name typing animation in the header. Skipped for people who prefer reduced motion. */
 (function typeName() {
   const el = document.getElementById("typeName");
