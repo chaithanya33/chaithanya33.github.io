@@ -391,10 +391,19 @@ mark { background: var(--yellow); color: #1c1a16; padding: 0 .25em; border-radiu
 
 footer { padding-top: 1.6rem; padding-bottom: 2rem; font-size: .85rem; color: var(--muted); }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
-.visits { font-family: "JetBrains Mono", monospace; padding: .1rem .7rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); }
+.stats { display: flex; flex-wrap: wrap; gap: .6rem; }
+.visits {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-family: "JetBrains Mono", monospace; font-size: .82rem; font-weight: 500;
+  padding: .3rem .85rem; border: 2px solid var(--ink); border-radius: 999px;
+  color: #1c1a16; box-shadow: 3px 3px 0 var(--ink);
+}
 .visits[hidden] { display: none; }
-.stats { display: flex; flex-wrap: wrap; gap: .5rem; }
-.visits b { font-weight: 600; color: var(--accent); }
+.visits b { font-family: "Fraunces", serif; font-size: 1.1rem; font-weight: 800; line-height: 1; }
+#visits { background: var(--yellow); }
+#visits b { color: var(--accent); }
+#downloads { background: var(--c2); }
+#downloads b { color: var(--ok); }
 
 /* Responsive */
 @media (max-width: 920px) {

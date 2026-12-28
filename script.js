@@ -6,12 +6,16 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 /* Public counts from GoatCounter. Each pill stays hidden if its request fails. */
 function showCount(path, pillId, numberId) {
+  const show = (n) => {
+    document.getElementById(numberId).textContent = n;
+    document.getElementById(pillId).hidden = false;
+  };
   fetch("https://chaithanya33.goatcounter.com/counter/" + encodeURIComponent(path) + ".json")
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((d) => {
-      document.getElementById(numberId).textContent = d.count;
-      document.getElementById(pillId).hidden = false;
+    .then((r) => {
+      if (r.status === 404) return { count: "0" }; // nothing recorded yet
+      return r.ok ? r.json() : Promise.reject(r.status);
     })
+    .then((d) => show(d.count))
     .catch(() => {});
 }
 showCount("TOTAL", "visits", "visitCount");             // all page views on the site
