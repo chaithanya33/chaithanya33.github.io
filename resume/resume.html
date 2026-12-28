@@ -58,7 +58,7 @@
   <ul>
     <li>Moved managed node groups to <b>Karpenter</b>, which made pod scheduling <b>3x faster</b> and cut idle compute cost by <b>30%</b> through just-in-time provisioning and consolidation.</li>
     <li>Created one common GitHub Actions workflow used for <b>dev, UAT and prod</b>, with <b>automatic rollback</b> to the previous stable version when a new release is not stable.</li>
-    <li>Standardized deployment for <b>50+ microservices</b> by making a common CI/CD workflow template, replacing per-service pipeline configs and bringing new-service onboarding down to <b>1 hour</b>.</li>
+    <li>Standardized deployment for <b>23 microservices</b> with a common CI/CD workflow template, replacing per-service pipeline configs and bringing new-service onboarding down to <b>1 hour</b>; the remaining services run on individual pipelines.</li>
     <li>Automated <b>Kafka</b> deployment on Kubernetes with a scripted setup (StatefulSets, persistent volumes, headless services), reducing manual work from 2 hours to <b>30 minutes</b>.</li>
     <li>Set up <b>ClickHouse and Grafana</b> monitoring, making troubleshooting <b>60% faster</b>. Dashboards track pod/server CPU and memory, pods per node and dedicated vs shared nodes; a separate alert channel reports deployment errors.</li>
     <li>Wrote scripts to find and delete orphaned cloud resources not attached to any active workload, saving <b>$60</b> per month in cloud cost.</li>

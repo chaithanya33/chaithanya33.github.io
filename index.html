@@ -55,7 +55,7 @@
 
         <ul class="proofbar">
           <li><b>3x</b>faster pod scheduling</li>
-          <li><b>50+</b>microservices on one pipeline</li>
+          <li><b>23</b>microservices on one shared pipeline</li>
           <li><b>31%</b>lower dev &amp; QA bill</li>
         </ul>
         <div class="cta">
@@ -129,7 +129,7 @@
       <div class="results">
         <div class="r c1"><b>3x</b><p>faster pod scheduling after moving node groups to Karpenter</p></div>
         <div class="r c2"><b>30%</b><p>less idle compute cost through just-in-time provisioning</p></div>
-        <div class="r c3"><b>50+</b><p>microservices deploying from one shared CI/CD template</p></div>
+        <div class="r c3"><b>23</b><p>microservices deploying from one shared CI/CD template</p></div>
         <div class="r c4"><b>1 hr</b><p>to onboard a new service, down from building a pipeline for it</p></div>
         <div class="r c3"><b>60%</b><p>faster troubleshooting with ClickHouse and Grafana</p></div>
         <div class="r c4"><b>30 min</b><p>for a Kafka setup on Kubernetes that took 2 hours by hand</p></div>
@@ -160,7 +160,7 @@
             <ul>
               <li><mark>Automatic rollback</mark> to the last stable version when a release fails</li>
               <li><mark>3x faster</mark> pod scheduling and <mark>30% lower</mark> idle compute cost with Karpenter</li>
-              <li><mark>50+ microservices</mark> on one shared CI/CD template, onboarding in <mark>1 hour</mark></li>
+              <li><mark>23 microservices</mark> on one shared CI/CD template, onboarding in <mark>1 hour</mark></li>
               <li><mark>60% faster</mark> troubleshooting with ClickHouse and Grafana</li>
             </ul>
           </div>
@@ -168,7 +168,7 @@
           <ul class="list">
             <li>Moved managed node groups to <b>Karpenter</b>, so pods schedule <mark>3x faster</mark> and idle compute costs <mark>30% less</mark>.</li>
             <li>Built one <b>GitHub Actions</b> workflow for dev and UAT. If a release isn't stable, it <mark>rolls back</mark> to the previous stable version on its own.</li>
-            <li>Replaced per-service pipeline configs with a common CI/CD template used by <mark>50+ microservices</mark>.</li>
+            <li>Built a common CI/CD template now used by <mark>23 microservices</mark>, replacing their per-service pipeline configs. The remaining services run on their own individual pipelines.</li>
             <li>Scripted <b>Kafka</b> deployment on Kubernetes with StatefulSets, persistent volumes and headless services, cutting setup from 2 hours to <mark>30 minutes</mark>.</li>
             <li>Set up <b>ClickHouse and Grafana</b> dashboards for pod and server CPU and memory, pods per node, and dedicated versus shared nodes. A separate alert channel reports deployment errors.</li>
             <li>Wrote scripts that find and delete orphaned cloud resources, saving <mark>$60 per month</mark>.</li>
@@ -430,7 +430,7 @@
         <a class="core-card c4" href="#proof"><b>AWS</b><span>31% lower dev &amp; QA bill</span></a>
         <a class="core-card c2" href="#proof"><b>Kubernetes · EKS</b><span>43 nodes, 624 pods monitored</span></a>
         <a class="core-card c1" href="#results"><b>Karpenter</b><span>3x faster pod scheduling</span></a>
-        <a class="core-card c3" href="#rollback"><b>GitHub Actions</b><span>Auto rollback, 50+ services</span></a>
+        <a class="core-card c3" href="#rollback"><b>GitHub Actions</b><span>Auto rollback, 23 services on one pipeline</span></a>
         <a class="core-card c4" href="#projects"><b>Terraform</b><span>VPC, IAM, EKS, ECS as code</span></a>
         <a class="core-card c2" href="#proof"><b>Grafana · ClickHouse</b><span>60% faster troubleshooting</span></a>
       </div>
