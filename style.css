@@ -474,3 +474,13 @@ footer { padding-top: 1.6rem; padding-bottom: 2rem; font-size: .85rem; color: va
 .story-step:nth-child(4) p { color: #1c1a16; }
 @media (max-width: 920px) { .story-steps { grid-template-columns: repeat(2, 1fr); } .story-step + .story-step::before { display: none; } }
 @media (max-width: 560px) { .story-steps { grid-template-columns: 1fr; } }
+
+/* Target roles in the hero */
+.roles { margin-top: 1.3rem; }
+.roles-title { font-family: "JetBrains Mono", monospace; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: .55rem; }
+.role-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.role-chips li { font-size: .86rem; font-weight: 600; padding: .22rem .8rem; border: 2px solid var(--ink); border-radius: 999px; box-shadow: 2px 2px 0 var(--ink); color: #1c1a16; }
+.role-chips li:nth-child(4n+1) { background: var(--c1); }
+.role-chips li:nth-child(4n+2) { background: var(--c2); }
+.role-chips li:nth-child(4n+3) { background: var(--c3); }
+.role-chips li:nth-child(4n+4) { background: var(--c4); }
