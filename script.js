@@ -1,19 +1,6 @@
-const root = document.documentElement;
-const themeBtn = document.getElementById("themeBtn");
-
-/* Theme: follow the OS by default, remember the choice */
-const saved = localStorage.getItem("theme");
-const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-function setTheme(t) {
-  root.dataset.theme = t;
-  themeBtn.textContent = t === "dark" ? "Light" : "Dark";
-}
-setTheme(saved || (prefersDark ? "dark" : "light"));
-themeBtn.addEventListener("click", () => {
-  const next = root.dataset.theme === "dark" ? "light" : "dark";
-  setTheme(next);
-  localStorage.setItem("theme", next);
-});
+/* Always light theme. Clear any dark choice saved by the old toggle. */
+document.documentElement.dataset.theme = "light";
+localStorage.removeItem("theme");
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
