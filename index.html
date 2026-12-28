@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=23" />
+  <link rel="stylesheet" href="style.css?v=24" />
 </head>
 <body>
 
@@ -330,6 +330,39 @@
               <li><mark>RDS stops at 10 PM and starts at 7 AM</mark>: a Lambda function runs on a schedule, so databases are off for 9 hours every night when nobody uses them.</li>
               <li><mark>All resources moved to a single AZ</mark>: dev and QA no longer pay for cross-AZ data transfer or duplicate resources across zones.</li>
               <li><mark>Bill down from $11,000 to $7,600</mark>: <mark>$3,400 saved (31%)</mark> on lower environments.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="proof featured">
+          <div class="sheet" role="img" aria-label="Recreated security findings tracker for Capsa production: Jira tickets with Highest priority for CVE-2026-70188 and CVE-2026-88092, a Windows Server 2025 security update KB5126640, and ASP.NET Core request smuggling vulnerabilities. Ticket numbers are masked.">
+            <div class="sheet-bar"><span>Capsa prod · security findings tracker</span></div>
+            <div class="sheet-table">
+              <table>
+                <thead>
+                  <tr><th>Jira ticket</th><th>Priority</th><th>CVE</th><th>Fix applied</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mask-cell">CS-<span class="mask">•••••</span></td><td><span class="prio">Highest</span></td><td>CVE-2026-70188</td><td>KB5126640</td><td>Windows Server 2025 Security Update (2026-10)</td></tr>
+                  <tr><td class="mask-cell">CS-<span class="mask">•••••</span></td><td><span class="prio">Highest</span></td><td>CVE-2026-70188</td><td>ASP.NET Core upgrade</td><td>HTTP request smuggling in ASP.NET Core lets an unauthorized attacker bypass a security feature over a network</td></tr>
+                  <tr><td class="mask-cell">CS-<span class="mask">•••••</span></td><td><span class="prio">Highest</span></td><td>CVE-2026-88092</td><td>ASP.NET Core upgrade</td><td>HTTP request smuggling in ASP.NET Core lets an unauthorized attacker perform tampering over a network</td></tr>
+                  <tr><td class="mask-cell">CS-<span class="mask">•••••</span></td><td><span class="prio">Highest</span></td><td>CVE-2026-88092</td><td>ASP.NET Core upgrade</td><td>HTTP request smuggling in ASP.NET Core lets an unauthorized attacker perform tampering over a network</td></tr>
+                  <tr><td class="mask-cell">CS-<span class="mask">•••••</span></td><td><span class="prio">Highest</span></td><td>CVE-2026-70188</td><td>ASP.NET Core upgrade</td><td>HTTP request smuggling in ASP.NET Core lets an unauthorized attacker bypass a security feature over a network</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="dash-note">Recreated from the findings tracker. Ticket numbers masked, server names and account IDs removed.</p>
+          </div>
+          <div class="proof-body">
+            <span class="label">Security · Capsa · production</span>
+            <h3>Fixing highest-priority security findings on prod Linux and Windows servers</h3>
+            <p class="flow"><span>Security finding (CVE)</span> → <em>Jira ticket</em> → <span>Patch / upgrade</span> → <span>Linux &amp; Windows servers</span></p>
+            <p>Production security findings in the Capsa accounts, each tracked as a Jira ticket and fixed by patching or upgrading to the required version.</p>
+            <ul class="proof-points">
+              <li><mark>Highest-priority CVEs first</mark>: every finding was logged as a Jira ticket with its CVE, the fix and the affected component.</li>
+              <li><mark>Windows Server patching</mark>: applied the Windows Server 2025 security update (<code>KB5126640</code>) to the required version.</li>
+              <li><mark>ASP.NET Core upgrades</mark>: upgraded to patched versions to close HTTP request smuggling vulnerabilities (<code>CVE-2026-70188</code>, <code>CVE-2026-88092</code>).</li>
+              <li><mark>Linux and Windows servers</mark>: updated and upgraded packages and patches to the required versions across the Capsa production accounts.</li>
             </ul>
           </div>
         </article>

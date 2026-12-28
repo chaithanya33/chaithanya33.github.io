@@ -146,6 +146,19 @@ mark { background: var(--yellow); color: #1c1a16; padding: 0 .25em; border-radiu
 .hours span:first-child { transform: none; }
 .cost .dash-note { color: var(--muted); }
 
+/* Recreated findings tracker (spreadsheet look) */
+.sheet { background: #fff; color: #1c1a16; border-bottom: 2px solid var(--ink); }
+.sheet-bar { padding: .5rem .9rem; background: #217346; color: #fff; font-family: "JetBrains Mono", monospace; font-size: .75rem; }
+.sheet-table { overflow-x: auto; }
+.sheet table { width: 100%; border-collapse: collapse; font-size: .76rem; }
+.sheet th { text-align: left; background: #f3f3f3; font-weight: 600; padding: .4rem .6rem; border: 1px solid #d4d4d4; white-space: nowrap; }
+.sheet td { padding: .35rem .6rem; border: 1px solid #e1e1e1; vertical-align: top; }
+.sheet td:nth-child(-n+4) { white-space: nowrap; font-family: "JetBrains Mono", monospace; font-size: .72rem; }
+.sheet tbody tr:hover td { background: #f7fbf8; }
+.sheet .prio { display: inline-block; padding: 0 .45rem; border-radius: 3px; background: #c0261c; color: #fff; font-family: "Work Sans", sans-serif; font-weight: 600; }
+.sheet .mask { background: #e1e1e1; color: #8a8a8a; border-radius: 3px; padding: 0 .2em; }
+.sheet .dash-note { padding: 0 .9rem .7rem; color: #6b6b6b; }
+
 /* Recreated terminal */
 .term { background: #0d1117; border-bottom: 2px solid var(--ink); }
 .term-bar { display: flex; align-items: center; gap: .4rem; padding: .5rem .8rem; background: #161b22; border-bottom: 1px solid #30363d; }
@@ -172,7 +185,7 @@ mark { background: var(--yellow); color: #1c1a16; padding: 0 .25em; border-radiu
 .proof-points { margin-top: .8rem; }
 .proof-points li { position: relative; padding-left: 1.4rem; margin-bottom: .6rem; font-size: .9rem; }
 .proof-points li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: var(--accent); }
-.proof code { font-family: "JetBrains Mono", monospace; font-size: .8em; background: var(--panel); padding: 0 .3em; border-radius: 3px; }
+.proof code { white-space: nowrap; font-family: "JetBrains Mono", monospace; font-size: .8em; background: var(--panel); padding: 0 .3em; border-radius: 3px; }
 .mail.phone { display: block; margin-top: -.4rem; }
 
 /* Profile picture */
