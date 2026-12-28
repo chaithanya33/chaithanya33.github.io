@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <title>Gopineedi Chaithanya - Resume</title>
 <style>
-  @page { size: A4; margin: 10mm 13mm; }
+  @page { size: A4; margin: 8mm 13mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Lato", Calibri, "Segoe UI", Arial, sans-serif; font-size: 9.6pt; line-height: 1.26; color: #111; }
+  body { font-family: "Lato", Calibri, "Segoe UI", Arial, sans-serif; font-size: 9.6pt; line-height: 1.22; color: #111; }
   a, a:visited { color: #1a5fb4; text-decoration: none; }
   header { text-align: center; margin-bottom: 6pt; }
   h1 { font-size: 20pt; font-weight: 700; }
@@ -73,6 +73,7 @@
     <li>Migrated data workloads from Azure to AWS and built a <b>medallion (bronze/silver/gold) lakehouse</b> on S3 with AWS Glue ETL jobs.</li>
     <li>Found and fixed Glue job failures in UAT and production by tracing errors in <b>CloudWatch Logs</b>, making pipelines stable before cutover.</li>
     <li>Automated <b>50 AWS accounts</b> from one central account using cross-account roles and custom policies. A scheduled <b>cron job</b> applies common tags, and a cleanup script removes old logs (keeps only last 3 days of execution summaries), lowering resource usage.</li>
+    <li>Fixed <b>highest-priority security findings (CVEs)</b> in UAT and production by patching and upgrading <b>Linux and Windows servers</b> to required versions, including Windows Server security updates and <b>ASP.NET Core</b> upgrades, tracked in <b>Jira</b>.</li>
   </ul>
   <div class="row sub"><span><b>Scoutflix</b> &nbsp;| &nbsp;<em>Terraform, ECS Fargate, GitHub Actions</em></span><span>Feb 2026 – Present</span></div>
   <ul>
