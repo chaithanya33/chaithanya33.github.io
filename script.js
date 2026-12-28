@@ -4,14 +4,18 @@ localStorage.removeItem("theme");
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* Public visitor count from GoatCounter (site total). Hidden if the request fails. */
-fetch("https://chaithanya33.goatcounter.com/counter/TOTAL.json")
-  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-  .then((d) => {
-    document.getElementById("visitCount").textContent = d.count;
-    document.getElementById("visits").hidden = false;
-  })
-  .catch(() => {});
+/* Public counts from GoatCounter. Each pill stays hidden if its request fails. */
+function showCount(path, pillId, numberId) {
+  fetch("https://chaithanya33.goatcounter.com/counter/" + encodeURIComponent(path) + ".json")
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => {
+      document.getElementById(numberId).textContent = d.count;
+      document.getElementById(pillId).hidden = false;
+    })
+    .catch(() => {});
+}
+showCount("TOTAL", "visits", "visitCount");             // all page views on the site
+showCount("resume-download", "downloads", "downloadCount"); // clicks on either resume button
 
 /* Rollback demo with a timeout on every stage */
 const TIMEOUT = 5; // seconds allowed per stage
