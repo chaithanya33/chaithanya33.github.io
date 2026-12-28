@@ -4,6 +4,15 @@ localStorage.removeItem("theme");
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+/* Public visitor count from GoatCounter (site total). Hidden if the request fails. */
+fetch("https://chaithanya33.goatcounter.com/counter/TOTAL.json")
+  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then((d) => {
+    document.getElementById("visitCount").textContent = d.count;
+    document.getElementById("visits").hidden = false;
+  })
+  .catch(() => {});
+
 /* Rollback demo with a timeout on every stage */
 const TIMEOUT = 5; // seconds allowed per stage
 const NEW_VERSION = "v1.4.2";

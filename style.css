@@ -390,6 +390,10 @@ mark { background: var(--yellow); color: #1c1a16; padding: 0 .25em; border-radiu
 .social a { color: var(--bg); }
 
 footer { padding-top: 1.6rem; padding-bottom: 2rem; font-size: .85rem; color: var(--muted); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
+.visits { font-family: "JetBrains Mono", monospace; padding: .1rem .7rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); }
+.visits[hidden] { display: none; }
+.visits b { font-weight: 600; color: var(--accent); }
 
 /* Responsive */
 @media (max-width: 920px) {
