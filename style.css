@@ -232,8 +232,15 @@ mark { background: var(--yellow); color: #1c1a16; padding: 0 .25em; border-radiu
 /* Header */
 .top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 2px solid var(--ink); }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: .8rem; padding-bottom: .8rem; }
-.mark { font-family: "Fraunces", serif; font-weight: 800; font-size: 1.2rem; text-decoration: none; }
-.mark span { color: var(--accent); }
+.mark { display: inline-block; font-family: "Fraunces", serif; font-weight: 800; font-size: 1.15rem; letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
+.mark .mark-dot { color: var(--accent); transition: opacity .3s; }
+/* Typing animation for the name */
+.type-name.typing::after {
+  content: ""; display: inline-block; width: 3px; height: 1em; margin-left: 3px;
+  vertical-align: -0.12em; background: var(--accent); animation: caret .8s steps(1) infinite;
+}
+.mark.is-typing .mark-dot { opacity: 0; }
+@keyframes caret { 50% { opacity: 0; } }
 .top nav { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; align-items: center; font-size: .9rem; }
 .top nav a { text-decoration: none; }
 .top nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }

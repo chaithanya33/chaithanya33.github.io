@@ -4,6 +4,32 @@ localStorage.removeItem("theme");
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+/* Name typing animation in the header. Skipped for people who prefer reduced motion. */
+(function typeName() {
+  const el = document.getElementById("typeName");
+  if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const text = el.textContent;
+  const mark = el.closest(".mark");
+  let i = 0;
+  const start = () => {
+    mark.style.minWidth = mark.offsetWidth + "px"; // reserve space so the menu doesn't shift
+    el.textContent = "";
+    el.classList.add("typing");
+    mark.classList.add("is-typing");
+    setTimeout(tick, 300);
+  };
+  const tick = () => {
+    el.textContent = text.slice(0, ++i);
+    if (i < text.length) {
+      setTimeout(tick, text[i - 1] === " " ? 160 : 85);
+    } else {
+      mark.classList.remove("is-typing");          // show the orange dot
+      setTimeout(() => el.classList.remove("typing"), 1600); // caret blinks a little, then goes
+    }
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+})();
+
 /* Public counts from GoatCounter. Each pill stays hidden if its request fails. */
 function showCount(path, pillId, numberId) {
   const show = (n) => {
