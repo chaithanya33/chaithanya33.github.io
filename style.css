@@ -38,11 +38,15 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 .sub { color: var(--muted); margin-bottom: 1.6rem; max-width: 40em; }
 
 /* Contact strip */
-.contact-strip { background: var(--ink); color: var(--bg); font-family: "JetBrains Mono", monospace; font-size: .78rem; }
-.strip { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .2rem 1.6rem; padding-top: .45rem; padding-bottom: .45rem; }
-.strip a { color: var(--bg); text-decoration: none; }
-.strip a:hover { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 640px) { .strip { justify-content: flex-start; gap: .15rem 1rem; } }
+.contact-strip { background: linear-gradient(90deg, #1f5c58, #2f8f83); color: #fffdf7; font-family: "JetBrains Mono", monospace; font-size: .76rem; border-bottom: 2px solid var(--ink); }
+.strip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem 1.5rem; padding-top: .5rem; padding-bottom: .5rem; }
+.strip-status { display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; }
+.strip-status .pulse { background: #7fd18f; border-color: #fffdf7; }
+.strip-links { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; }
+.strip-links a { color: #fffdf7; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; }
+.strip-links a span { font-size: .64rem; text-transform: uppercase; letter-spacing: .06em; padding: .02rem .4rem; border-radius: 3px; background: var(--yellow); color: #1c1a16; font-weight: 600; }
+.strip-links a:hover { color: var(--yellow); }
+@media (max-width: 760px) { .strip { justify-content: flex-start; } .strip-links { gap: .3rem 1rem; } }
 
 /* Open to relocate badge */
 .relocate {
@@ -227,7 +231,7 @@ mark { background: var(--yellow); color: #1c1a16; padding: 0 .25em; border-radiu
 
 /* Header */
 .top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 2px solid var(--ink); }
-.bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: .8rem; padding-bottom: .8rem; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: .8rem; padding-bottom: .8rem; }
 .mark { font-family: "Fraunces", serif; font-weight: 800; font-size: 1.2rem; text-decoration: none; }
 .mark span { color: var(--accent); }
 .top nav { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; align-items: center; font-size: .9rem; }
@@ -442,3 +446,24 @@ footer { padding-top: 1.6rem; padding-bottom: 2rem; font-size: .85rem; color: va
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* Hero result boxes */
+.proofbar { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.3rem; }
+.proofbar li { background: var(--card); border: 2px solid var(--ink); border-radius: 8px; box-shadow: 3px 3px 0 var(--ink); padding: .35rem .75rem; font-size: .85rem; }
+.proofbar b { font-family: "Fraunces", serif; font-weight: 800; font-size: 1.05rem; color: var(--accent); margin-right: .25rem; }
+
+/* How I moved into DevOps */
+.story-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; margin-top: 1.4rem; }
+.story-step { position: relative; background: var(--card); border: 2px solid var(--ink); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem 1.1rem 1.2rem; }
+.story-step:nth-child(1) { border-top: 8px solid var(--c4); }
+.story-step:nth-child(2) { border-top: 8px solid var(--c3); }
+.story-step:nth-child(3) { border-top: 8px solid var(--c2); }
+.story-step:nth-child(4) { border-top: 8px solid var(--accent); background: var(--c1); }
+.story-step + .story-step::before { content: "\2192"; position: absolute; left: -1.05rem; top: 50%; transform: translateY(-50%); font-weight: 800; color: var(--ink); }
+.st-n { font-family: "JetBrains Mono", monospace; font-size: .75rem; color: var(--accent); }
+.st-when { float: right; font-family: "JetBrains Mono", monospace; font-size: .7rem; color: var(--muted); }
+.story-step h3 { font-size: 1.15rem; margin: .35rem 0 .45rem; }
+.story-step p { font-size: .9rem; color: var(--muted); line-height: 1.5; }
+.story-step:nth-child(4) p { color: #1c1a16; }
+@media (max-width: 920px) { .story-steps { grid-template-columns: repeat(2, 1fr); } .story-step + .story-step::before { display: none; } }
+@media (max-width: 560px) { .story-steps { grid-template-columns: 1fr; } }

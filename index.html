@@ -8,23 +8,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=28" />
+  <link rel="stylesheet" href="style.css?v=29" />
 </head>
 <body>
 
   <div class="contact-strip">
     <div class="wrap strip">
-      <a href="tel:+918688238211">+91 86882 38211</a>
-      <a href="mailto:chaithanyagopineedi@gmail.com">chaithanyagopineedi@gmail.com</a>
-      <a href="https://github.com/chaithanya33" target="_blank" rel="noopener">github.com/chaithanya33</a>
-      <a href="https://www.linkedin.com/in/chaithanya-gopineedi" target="_blank" rel="noopener">linkedin.com/in/chaithanya-gopineedi</a>
+      <p class="strip-status"><span class="pulse"></span>Open to DevOps &amp; DevSecOps roles</p>
+      <div class="strip-links">
+        <a href="tel:+918688238211"><span>Phone</span>+91 86882 38211</a>
+        <a href="mailto:chaithanyagopineedi@gmail.com"><span>Email</span>chaithanyagopineedi@gmail.com</a>
+        <a href="https://github.com/chaithanya33" target="_blank" rel="noopener" aria-label="GitHub profile"><span>GitHub ↗</span></a>
+        <a href="https://www.linkedin.com/in/chaithanya-gopineedi" target="_blank" rel="noopener" aria-label="LinkedIn profile"><span>LinkedIn ↗</span></a>
+      </div>
     </div>
   </div>
 
   <header class="top">
-    <div class="wrap bar">
+    <div class="wrap topbar">
       <a class="mark" href="#top">chaithanya<span>.</span></a>
       <nav>
+        <a href="#story">My story</a>
         <a href="#results">Results</a>
         <a href="#work">Work Experience</a>
         <a href="#projects">Projects</a>
@@ -46,15 +50,14 @@
         </figure>
         <p class="kicker">DevOps &amp; DevSecOps engineer · Bengaluru</p>
         <p class="relocate"><span class="pulse"></span>Open to relocate</p>
-        <h1>I make deployments <span class="hl">boring.</span></h1>
-        <p class="lede">Hi, I'm Chaithanya. I didn't start in software. I came from <b>Electronics &amp; Communication</b> and spent months asking one question: what should I learn? I tried Python, full stack and a few other paths, but nothing clicked until I found <b>cloud</b>. I earned my <b>NPTEL Cloud Computing</b> certificate, followed that curiosity into <b>DevOps</b>, and now I build pipelines where a bad release undoes itself.</p>
+        <h1>Releases that <span class="hl">fix themselves.</span></h1>
+        <p class="lede">I'm Chaithanya, a <b>DevOps &amp; DevSecOps engineer</b> in Bengaluru. I run <b>Kubernetes on AWS</b>, write <b>Terraform</b>, and build <b>GitHub Actions</b> pipelines for 50+ microservices. When a release breaks, it rolls back on its own, and production stays up.</p>
 
-        <ol class="journey" aria-label="My path into DevOps">
-          <li><span class="step-n">01</span>ECE</li>
-          <li><span class="step-n">02</span>Python &amp; full stack</li>
-          <li><span class="step-n">03</span>Cloud · NPTEL</li>
-          <li class="now"><span class="step-n">04</span>DevOps</li>
-        </ol>
+        <ul class="proofbar">
+          <li><b>3x</b>faster pod scheduling</li>
+          <li><b>50+</b>microservices on one pipeline</li>
+          <li><b>31%</b>lower dev &amp; QA bill</li>
+        </ul>
         <div class="cta">
           <a class="btn" href="#projects">See my work</a>
           <a class="btn plain" href="mailto:chaithanyagopineedi@gmail.com">Email me</a>
@@ -89,6 +92,34 @@
         </svg>
         <figcaption>The DevOps loop: it never really ends. <span id="loopNow" class="loop-now"></span></figcaption>
       </figure>
+    </section>
+
+    <!-- STORY -->
+    <section id="story" class="wrap block">
+      <h2>How I moved into DevOps</h2>
+      <p class="sub">I didn't start in software. This is the path that got me here.</p>
+      <ol class="story-steps">
+        <li class="story-step">
+          <span class="st-n">01</span><span class="st-when">2021 to 2025</span>
+          <h3>Electronics &amp; Communication</h3>
+          <p>B.Tech in ECE at Centurion University, CGPA 7.8. My foundation was electronics and communication systems, not software.</p>
+        </li>
+        <li class="story-step">
+          <span class="st-n">02</span>
+          <h3>Searching for my path</h3>
+          <p>I spent months asking what to learn. I tried Python and full stack development, but neither felt like the right fit.</p>
+        </li>
+        <li class="story-step">
+          <span class="st-n">03</span>
+          <h3>Finding cloud</h3>
+          <p>Cloud finally clicked. I earned my NPTEL Cloud Computing and AWS Certified Cloud Practitioner certificates and kept going deeper.</p>
+        </li>
+        <li class="story-step">
+          <span class="st-n">04</span><span class="st-when">Dec 2025 to now</span>
+          <h3>DevOps in production</h3>
+          <p>At Ryval-x I run EKS, write Terraform and build CI/CD for 50+ microservices, with releases that roll back on their own.</p>
+        </li>
+      </ol>
     </section>
 
     <!-- RESULTS -->
