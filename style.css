@@ -356,10 +356,8 @@ mark { background: var(--yellow); color: #1c1a16; padding: 0 .25em; border-radiu
 
 /* Skill chips */
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
-.chips li, .chips span { font-size: .82rem; padding: .12rem .6rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); }
+.chips li { font-size: .82rem; padding: .12rem .6rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); }
 .chips .core { background: var(--accent); color: #fff; font-weight: 600; }
-.chip-key { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1.4rem; font-size: .85rem; color: var(--muted); }
-.chip-key .chips { display: inline-flex; }
 @media (max-width: 920px) { .core-stack { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .core-stack { grid-template-columns: 1fr; } }
 .learning { margin-top: 2rem; font-family: "Fraunces", serif; font-size: 1.15rem; }
